@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-11-28T07:08"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-04T01:55"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -472,7 +472,7 @@
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении и приёме лекарств. Только для взрослых. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS510" available="true"><url>https://muslimshop.kz/p/prod-1789462250122.html</url><price>12000</price><currencyId>KZT</currencyId><categoryId>cat-new</categoryId><picture>https://muslimshop.kz/img/prod-1789462250122-a712bb8d70d2.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Samad&#x27;s Trioxidil 15% (50 мл)</name><vendor>Samad&#x27;s</vendor><description>Samad&#x27;s Trioxidil 15% — концентрированный лосьон для мужчин, которые хотят поддержать рост бороды, заполнить «пробелы» и сделать волосы на зонах залысин заметно гуще.
+<offer id="MS510" available="true"><url>https://muslimshop.kz/p/prod-1789462250122.html</url><price>12000</price><currencyId>KZT</currencyId><categoryId>cat-new</categoryId><picture>https://muslimshop.kz/img/prod-1789462250122-a712bb8d70d2.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Samad's Trioxidil 15% (50 мл)</name><vendor>Samad's</vendor><description>Samad's Trioxidil 15% — концентрированный лосьон для мужчин, которые хотят поддержать рост бороды, заполнить «пробелы» и сделать волосы на зонах залысин заметно гуще.
 
  Чем хорош:
 • Высокая концентрация активного комплекса — 15%
@@ -790,7 +790,7 @@
 
  Детский БАД, не является лекарственным средством. Перед применением проконсультируйтесь с педиатром. Не превышайте рекомендуемую дозу. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS280" available="true"><url>https://muslimshop.kz/p/prod-1789482621778.html</url><price>8500</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789482621778-c011cc8ea757.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Nature&#x27;s Bounty, Calcium Magnesium Zinc with Vitamin D3, 100 Coated Caplets</name><vendor>Nature&#x27;s Bounty</vendor><description>Nature&#x27;s Bounty Calcium Magnesium Zinc с витамином D3 — минеральный комплекс «всё в одном» для крепких костей и зубов. Кальций, магний и цинк дополнены витамином D3, который помогает усвоению кальция.
+<offer id="MS280" available="true"><url>https://muslimshop.kz/p/prod-1789482621778.html</url><price>8500</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789482621778-c011cc8ea757.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Nature's Bounty, Calcium Magnesium Zinc with Vitamin D3, 100 Coated Caplets</name><vendor>Nature's Bounty</vendor><description>Nature's Bounty Calcium Magnesium Zinc с витамином D3 — минеральный комплекс «всё в одном» для крепких костей и зубов. Кальций, магний и цинк дополнены витамином D3, который помогает усвоению кальция.
 
  Чем хорош:
 • Кальций — главный минерал для прочности костей; также нужен для работы мышц и нервов
@@ -1353,7 +1353,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  Не является лекарственным средством. Перед применением проконсультируйтесь с врачом. Противопоказано при индивидуальной непереносимости компонентов, аллергии на продукты пчеловодства, детям до 18 лет, беременным и кормящим; не рекомендуется при болезнях сердца, гипертонии и диабете. Не сочетать с нитратами и другими средствами для потенции.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS268" available="true"><url>https://muslimshop.kz/p/prod-1789659827572.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-1789659827572-d12057edddbd.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Медовый комплекс Bio-Herbs Royal King Honey, 4 саше</name><vendor>Bio-Herbs (Dr&#x27;s Secret)</vendor><description>Bio-Herbs Royal King Honey — малайзийский мёд с тропическими травами в порционных саше. Для мужчин, которым нужен удобный формат поддержки энергии и тонуса.
+<offer id="MS268" available="true"><url>https://muslimshop.kz/p/prod-1789659827572.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-1789659827572-d12057edddbd.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Медовый комплекс Bio-Herbs Royal King Honey, 4 саше</name><vendor>Bio-Herbs (Dr's Secret)</vendor><description>Bio-Herbs Royal King Honey — малайзийский мёд с тропическими травами в порционных саше. Для мужчин, которым нужен удобный формат поддержки энергии и тонуса.
 
  Чем хорош:
 • порционные саше — легко взять с собой
@@ -1371,7 +1371,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  Не является лекарственным средством. Перед применением проконсультируйтесь с врачом. Противопоказано при индивидуальной непереносимости компонентов, аллергии на продукты пчеловодства, детям до 18 лет, беременным и кормящим; не рекомендуется при болезнях сердца, гипертонии и диабете. Не сочетать с нитратами и другими средствами для потенции.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS665" available="true"><url>https://muslimshop.kz/p/prod-1789658217474.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-1789658217474-0bf5b008aa6c.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Медовый комплекс для мужчин MEN&#x27;S Bio Honey Dr&#x27;s Secret, 10 флаконов</name><vendor>Dr&#x27;s Secret (Drs Secret Worldwide Manufacturing Sdn Bhd)</vendor><description>MEN&#x27;S Bio Honey от Dr&#x27;s Secret — малайзийский мёд с тропическими и восточными травами во флаконах по 20 мл. Для мужчин, которым важны энергия, выносливость и бодрость при высоких нагрузках.
+<offer id="MS665" available="true"><url>https://muslimshop.kz/p/prod-1789658217474.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-1789658217474-0bf5b008aa6c.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Медовый комплекс для мужчин MEN'S Bio Honey Dr's Secret, 10 флаконов</name><vendor>Dr's Secret (Drs Secret Worldwide Manufacturing Sdn Bhd)</vendor><description>MEN'S Bio Honey от Dr's Secret — малайзийский мёд с тропическими и восточными травами во флаконах по 20 мл. Для мужчин, которым важны энергия, выносливость и бодрость при высоких нагрузках.
 
  Чем хорош:
 • тонгкат али — традиционное малайзийское растение для мужской бодрости
@@ -1594,7 +1594,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении и приёме лекарств. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS620" available="true"><url>https://muslimshop.kz/p/prod-1789812222504.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789812222504-6ed4ffc650c5.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Хелатный магний Doctor&#x27;s Best High Absorption Magnesium Lysinate Glycinate (120 таблеток)</name><vendor>Doctor&#x27;s Best</vendor><description>Doctor&#x27;s Best High Absorption Magnesium — 100% хелатный магний (лизинат-глицинат, Albion® TRAACS®) для расслабления мышц и поддержки сна.
+<offer id="MS620" available="true"><url>https://muslimshop.kz/p/prod-1789812222504.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789812222504-6ed4ffc650c5.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Хелатный магний Doctor's Best High Absorption Magnesium Lysinate Glycinate (120 таблеток)</name><vendor>Doctor's Best</vendor><description>Doctor's Best High Absorption Magnesium — 100% хелатный магний (лизинат-глицинат, Albion® TRAACS®) для расслабления мышц и поддержки сна.
 
  Чем хорош:
 • Поддерживает расслабление мышц и спокойный сон
@@ -4222,7 +4222,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении грудью и приёме лекарств. Противопоказано при индивидуальной непереносимости компонентов. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS69294" available="true"><url>https://muslimshop.kz/p/prod-1792800000000.html</url><price>12000</price><currencyId>KZT</currencyId><categoryId>cat-mudtm3gz</categoryId><picture>https://muslimshop.kz/img/prod-1792800000000-7f6c1487d55b.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Натуральная смесь «Коклюш» Medicina trav с козьим жиром, мёдом и прополисом, 250 г</name><vendor>Medicina trav</vendor><description>«Коклюш» от Medicina trav — густая натуральная смесь на козьем и гусином жире с мёдом и прополисом. Домашний «бабушкин» рецепт в готовом виде для холодного сезона.
+<offer id="MS69294" available="false"><url>https://muslimshop.kz/p/prod-1792800000000.html</url><price>12000</price><currencyId>KZT</currencyId><categoryId>cat-mudtm3gz</categoryId><picture>https://muslimshop.kz/img/prod-1792800000000-7f6c1487d55b.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Натуральная смесь «Коклюш» Medicina trav с козьим жиром, мёдом и прополисом, 250 г</name><vendor>Medicina trav</vendor><description>«Коклюш» от Medicina trav — густая натуральная смесь на козьем и гусином жире с мёдом и прополисом. Домашний «бабушкин» рецепт в готовом виде для холодного сезона.
 
  Чем хорош:
 • Поддерживает лёгкие и дыхательные пути в холодное время года
@@ -4402,7 +4402,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
 
  Только для наружного применения. Не наносить на повреждённую кожу, беречь от глаз. Перед первым использованием проверьте реакцию на небольшом участке кожи. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS72359" available="true"><url>https://muslimshop.kz/p/prod-1792800063000.html</url><price>3000</price><currencyId>KZT</currencyId><categoryId>cat-1789842214142</categoryId><picture>https://muslimshop.kz/img/prod-1792800063000-85ea33bc9f11.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Туалетная вода с феромонами Formula Sexy №2 женская, 30 мл</name><vendor>Formula Sexy</vendor><description>Formula Sexy №2 — женская туалетная вода с феромонами. Свежий цветочно-фруктовый аромат в стиле L&#x27;Imperatrice 3 (D&amp;G) — сочный, лёгкий и жизнерадостный. Для тех, кто любит яркие, но ненавязчивые ароматы.
+<offer id="MS72359" available="true"><url>https://muslimshop.kz/p/prod-1792800063000.html</url><price>3000</price><currencyId>KZT</currencyId><categoryId>cat-1789842214142</categoryId><picture>https://muslimshop.kz/img/prod-1792800063000-85ea33bc9f11.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Туалетная вода с феромонами Formula Sexy №2 женская, 30 мл</name><vendor>Formula Sexy</vendor><description>Formula Sexy №2 — женская туалетная вода с феромонами. Свежий цветочно-фруктовый аромат в стиле L'Imperatrice 3 (D&amp;G) — сочный, лёгкий и жизнерадостный. Для тех, кто любит яркие, но ненавязчивые ароматы.
 
  Пирамида аромата:
 • Верхние ноты: розовый перец, киви, ревень
