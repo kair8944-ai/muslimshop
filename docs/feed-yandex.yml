@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-04T01:55"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-04T21:22"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -3268,7 +3268,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  Не является лекарственным средством. Только для наружного применения, не наносить на повреждённую кожу и слизистые. Противопоказано при индивидуальной непереносимости компонентов, лицам до 18 лет. При раздражении прекратите использование.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS422" available="true"><url>https://muslimshop.kz/p/prod-1789674170720.html</url><price>11000</price><oldprice>12000</oldprice><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-1789674170720-38c978cfcbff.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Комплекс для суставов Nutraxin Artroflex HYA-C-II (90 таблеток)</name><vendor>Nutraxin</vendor><description>Nutraxin Artroflex HYA-C-II — турецкий комплекс для суставов и связок с глюкозамином, хондроитином, MSM и неденатурированным коллагеном II типа. Для активных людей и всех, кто хочет сохранить лёгкость движений.
+<offer id="MS422" available="true"><url>https://muslimshop.kz/p/prod-1789674170720.html</url><price>12000</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-1789674170720-38c978cfcbff.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Комплекс для суставов Nutraxin Artroflex HYA-C-II (90 таблеток)</name><vendor>Nutraxin</vendor><description>Nutraxin Artroflex HYA-C-II — турецкий комплекс для суставов и связок с глюкозамином, хондроитином, MSM и неденатурированным коллагеном II типа. Для активных людей и всех, кто хочет сохранить лёгкость движений.
 
  Чем хорош:
 • Глюкозамин и хондроитин поддерживают хрящевую ткань
