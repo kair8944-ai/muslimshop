@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-04T21:22"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-04T21:31"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -1696,7 +1696,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  Не является лекарственным средством. Перед применением проконсультируйтесь с дерматологом. Только наружно. Не наносить на открытые раны и слизистые, избегать попадания в глаза. При покраснении, жжении или усилении зуда прекратите использование. Противопоказано при индивидуальной непереносимости компонентов. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS49790" available="true"><url>https://muslimshop.kz/p/prod-1790857449790.html</url><price>6000</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-1790857449790-a7c2ac720256.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Антипаразитарный комплекс NASR Anti Parazit, 60 капсул</name><vendor>NASR</vendor><description>NASR Anti Parazit — растительный комплекс в капсулах для тех, кто планирует курс мягкого очищения организма и хочет поддержать комфортное пищеварение.
+<offer id="MS49790" available="false"><url>https://muslimshop.kz/p/prod-1790857449790.html</url><price>6000</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-1790857449790-a7c2ac720256.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Антипаразитарный комплекс NASR Anti Parazit, 60 капсул</name><vendor>NASR</vendor><description>NASR Anti Parazit — растительный комплекс в капсулах для тех, кто планирует курс мягкого очищения организма и хочет поддержать комфортное пищеварение.
 
  Чем хорош:
 • Растительная формула для курсового приёма
