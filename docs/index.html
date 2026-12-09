@@ -2733,6 +2733,7 @@ function adminList(){
   <div class="two" style="margin-bottom:8px"><button class="btn sm line" data-act="asel-dup">🧹 Отметить дубликаты</button><button class="btn sm line" data-act="asel-demo">Отметить демо-товары</button></div>
   <button class="btn sm gold block" data-act="tg-bulk" style="margin-bottom:8px">✈ Отправить отмеченные в Telegram</button>
   <button class="btn sm gold block" id="vdmsel" data-act="vdmulti" style="margin-bottom:10px">${vdmLabel()}</button>
+  <button class="btn sm gold block" data-act="cvopen" style="margin-bottom:10px">🖼 Обложка для TikTok из отмеченных</button>
   <button class="btn sm gold block" id="vdautobtn" data-act="vdauto" style="margin-bottom:6px">${autoBtnLabel()}</button>
   <div class="note" style="margin:0 0 10px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between"><span id="vdautonote">${autoNote()}</span><button type="button" class="btn sm line" data-act="vdautoreset">Начать заново</button></div>
   <button class="btn sm block" id="delsel" data-act="adel-sel" style="margin-bottom:14px">${selLabel()}</button>
@@ -3129,6 +3130,7 @@ document.addEventListener('click',e=>{
     case 'story':storyOpen(id);break;
     case 'reel':reelOpen(id);break;
     case 'vdmulti':vdMultiOpen([...SEL]);break;
+    case 'cvopen':cvOpen([...SEL]);break;
     case 'vdauto':vdAutoStory();break;
     case 'vdautoreset':LS.set(autoKey(),[]);autoUI();toast(adminCat?'Круг по категории «'+autoCatName()+'» начат заново':'Круг по всем товарам начат заново');break;
     case 'video':videoOpen(id);break;
@@ -4356,6 +4358,97 @@ async function videoOpen(id,keepMulti){
     VD.opt=Object.assign({badge:1,disc:1,pts:1,end:1,logo:0},LS.get('ms_vd_opt',null)||{});VD.pi=0;VD.setIds=[];VD.capc=LS.get('ms_vd_capc',1)===0?0:1;{const n=((p.images&&p.images.length)?p.images:[p.img]).filter(Boolean).length;VD.sel=Array.from({length:Math.min(5,Math.max(1,n))},(x,i)=>i)}VD.badge='';VD.price=p.price>0;VD.pts=vdPoints(p,VD.lang);
     vdOpen0();if(!keepMulti)await vdRebuild();
   }catch(e){toast('Видео: '+(e&&e.message||e))}
+}
+
+/* ============ Обложка для TikTok (9:16) из отмеченных товаров — добавлено 2026-12-09, отдельный модуль, остальной код не трогает ============ */
+const CV={ids:[],imgs:[],o:null};
+const CV_SANS='"PT Sans","Segoe UI",Arial,sans-serif';
+function cvOpt(){return Object.assign({h:'ВИТАМИНЫ',r:'',s:'',price:'',shop:'Muslim Shop · Атырау',showPrice:0},LS.get('ms_cv_opt',null)||{})}
+async function cvOpen(ids){
+  ids=(ids||[]).filter(id=>{const q=DB.products.find(x=>x.id===id);return q&&(q.img||(q.images&&q.images[0]))});
+  if(!ids.length){toast('Сначала отметьте товары галочками (у товара должно быть фото)');return}
+  if(ids.length>9){toast('Взяты первые 9 отмеченных товаров');ids=ids.slice(0,9)}
+  toast('Готовлю обложку…');
+  CV.ids=ids;CV.imgs=[];
+  for(const id of ids){
+    try{const p=(await getFull(id))||DB.products.find(x=>x.id===id);const src=(p.images&&p.images[0])||p.img;CV.imgs.push(await sgLoad(src))}catch(e){}
+  }
+  if(!CV.imgs.length){toast('Не удалось загрузить фото товаров');return}
+  CV.o=cvOpt();cvShow();cvDraw();
+}
+function cvShow(){
+  let m=document.getElementById('cvmodal');if(m)m.remove();
+  const o=CV.o;
+  m=document.createElement('div');m.id='cvmodal';
+  m.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.85);overflow:auto;-webkit-overflow-scrolling:touch;padding:14px';
+  const f=(id,lab,val,ph)=>'<label style="display:block;margin:0 0 8px;color:#ddd;font-size:14px">'+lab+'<input id="'+id+'" value="'+esc(val)+'" placeholder="'+esc(ph||'')+'" style="width:100%;margin-top:4px"></label>';
+  m.innerHTML='<div style="max-width:520px;margin:0 auto;background:#151515;border:1px solid #6b5a2e;border-radius:16px;padding:14px">'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="color:#e8c873;font-size:18px">🖼 Обложка для TikTok</b><button type="button" class="btn sm line" id="cvclose">✕ Закрыть</button></div>'
+   +'<canvas id="cvcan" width="1080" height="1920" style="width:100%;max-width:300px;display:block;margin:0 auto 12px;border-radius:10px"></canvas>'
+   +f('cvh','Заголовок',o.h,'Например: ВИТАМИНЫ-МИШКИ')
+   +f('cvr','Золотая лента',o.r,'Например: VITAGUM · 8 ВКУСОВ')
+   +f('cvs','Мелкая строка',o.s,'Например: Халал · Vegan · без желатина')
+   +f('cvshop','Нижняя строка',o.shop,'Muslim Shop · Атырау')
+   +'<label style="display:flex;gap:8px;align-items:center;margin:4px 0 8px;color:#ddd;font-size:14px"><input type="checkbox" id="cvpc"'+(o.showPrice?' checked':'')+'> Показать цену</label>'
+   +f('cvp','Цена (если включена)',o.price,'2 500 ₸')
+   +'<button type="button" class="btn gold block" id="cvdl" style="margin-top:8px">⬇ Скачать обложку</button>'
+   +'<div style="color:#999;font-size:13px;margin-top:8px">Товаров на обложке: '+CV.imgs.length+'. Картинка 1080×1920, подходит для TikTok и сторис.</div>'
+   +'</div>';
+  document.body.appendChild(m);
+  const upd=()=>{CV.o={h:$('#cvh').value,r:$('#cvr').value,s:$('#cvs').value,shop:$('#cvshop').value,price:$('#cvp').value,showPrice:$('#cvpc').checked?1:0};LS.set('ms_cv_opt',CV.o);cvDraw()};
+  ['cvh','cvr','cvs','cvshop','cvp'].forEach(id=>$('#'+id).addEventListener('input',upd));
+  $('#cvpc').addEventListener('change',upd);
+  $('#cvclose').addEventListener('click',()=>m.remove());
+  $('#cvdl').addEventListener('click',cvDownload);
+}
+function cvFit(c,txt,maxW,size,min,weight){let s=size;for(;s>min;s-=2){c.font=weight+' '+s+'px '+CV_SANS;if(c.measureText(txt).width<=maxW)break}return s}
+function cvRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function cvGold(c,x0,y0,x1,y1){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#8a6a25');g.addColorStop(.25,'#e9cf7d');g.addColorStop(.5,'#fff2b8');g.addColorStop(.75,'#d4ad55');g.addColorStop(1,'#7a5b1e');return g}
+function cvDraw(){
+  const cv=$('#cvcan');if(!cv)return;const c=cv.getContext('2d'),W=1080,H=1920,o=CV.o;
+  /* фон: тёмный шёлк сверху, серебро внизу */
+  let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c0c0c');g.addColorStop(.35,'#2b2b2b');g.addColorStop(.62,'#8d8d8d');g.addColorStop(1,'#c9c9c9');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.globalAlpha=.10;for(let i=0;i<9;i++){const yy=60+i*120;g=c.createLinearGradient(0,yy,W,yy+260);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.moveTo(0,yy);c.bezierCurveTo(W*.3,yy-90,W*.6,yy+140,W,yy+30);c.lineTo(W,yy+60);c.bezierCurveTo(W*.6,yy+170,W*.3,yy-60,0,yy+40);c.fill()}c.restore();
+  g=c.createRadialGradient(W/2,H*.55,200,W/2,H*.55,1100);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.textAlign='center';c.textBaseline='alphabetic';
+  /* заголовок */
+  let y=230;
+  if(o.h){const s=cvFit(c,o.h.toUpperCase(),980,150,60,'700');c.font='700 '+s+'px '+CV_SANS;c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=18;c.shadowOffsetY=6;c.fillStyle='#fff';c.fillText(o.h.toUpperCase(),W/2,y);c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;y+=40}
+  /* золотая лента */
+  if(o.r){const s=cvFit(c,o.r.toUpperCase(),760,78,36,'700');c.font='700 '+s+'px '+CV_SANS;const tw=Math.min(860,c.measureText(o.r.toUpperCase()).width+120),bx=(W-tw)/2,bh=s+50,by=y+10;
+    c.fillStyle='#5a4416';[[bx-70,bx-10],[bx+tw+70,bx+tw+10]].forEach(([e,i])=>{c.beginPath();c.moveTo(i,by+18);c.lineTo(e,by+18);c.lineTo(e+(e<i?30:-30),by+18+bh/2);c.lineTo(e,by+18+bh);c.lineTo(i,by+18+bh);c.fill()});
+    c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=14;c.fillStyle=cvGold(c,bx,by,bx+tw,by+bh);c.fillRect(bx,by,tw,bh);c.shadowColor='transparent';c.shadowBlur=0;
+    c.fillStyle='#2a2112';c.fillText(o.r.toUpperCase(),W/2,by+bh/2+s*.35);y=by+bh+20}
+  /* мелкая строка */
+  if(o.s){const s=cvFit(c,o.s,940,48,26,'400');c.font='400 '+s+'px '+CV_SANS;c.fillStyle='#f2f2f2';c.fillText(o.s,W/2,y+s+10);y+=s+30}
+  /* товары */
+  const n=CV.imgs.length,top=Math.max(y+40,560),bottom=o.showPrice&&o.price?1480:1580;
+  const cols=n===1?1:n<=4?2:3,rows=Math.ceil(n/cols),gap=24,areaW=W-80;
+  let cw=(areaW-gap*(cols-1))/cols,ch=cw*4/3;const maxH=(bottom-top-gap*(rows-1))/rows;if(ch>maxH){ch=maxH;cw=ch*3/4}
+  const gridH=rows*ch+(rows-1)*gap,gy=top+((bottom-top)-gridH)/2;
+  /* подставка */
+  const py=gy+gridH-30;g=c.createLinearGradient(0,py,0,py+120);g.addColorStop(0,'#2a2a2a');g.addColorStop(1,'#050505');
+  c.fillStyle=g;c.beginPath();c.ellipse(W/2,py+70,500,70,0,0,Math.PI*2);c.fill();c.fillStyle='#111';c.fillRect(W/2-500,py,1000,70);
+  c.beginPath();c.ellipse(W/2,py,500,70,0,0,Math.PI*2);c.fillStyle='#1a1a1a';c.fill();c.lineWidth=6;c.strokeStyle=cvGold(c,W/2-500,py,W/2+500,py);c.stroke();
+  CV.imgs.forEach((im,i)=>{
+    const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),rowW=inRow*cw+(inRow-1)*gap,x=(W-rowW)/2+(i%cols)*(cw+gap),yy=gy+r*(ch+gap);
+    c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=26;c.shadowOffsetY=10;cvRR(c,x,yy,cw,ch,18);c.fillStyle='#ddd';c.fill();c.restore();
+    c.save();cvRR(c,x,yy,cw,ch,18);c.clip();const k=Math.max(cw/im.width,ch/im.height),dw=im.width*k,dh=im.height*k;c.drawImage(im,x+(cw-dw)/2,yy+(ch-dh)/2,dw,dh);c.restore();
+    c.lineWidth=3;c.strokeStyle='rgba(233,207,125,.8)';cvRR(c,x,yy,cw,ch,18);c.stroke();
+  });
+  /* цена (по желанию) */
+  if(o.showPrice&&o.price){const s=cvFit(c,o.price,560,110,50,'700');c.font='700 '+s+'px '+CV_SANS;const tw=c.measureText(o.price).width+120,bh=s+50,bx=(W-tw)/2,by=1560;
+    c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=18;cvRR(c,bx,by,tw,bh,bh/2);c.fillStyle=cvGold(c,bx,by,bx+tw,by+bh);c.fill();c.shadowColor='transparent';c.shadowBlur=0;c.fillStyle='#2a2112';c.fillText(o.price,W/2,by+bh/2+s*.35)}
+  /* нижняя строка */
+  if(o.shop){const s=cvFit(c,o.shop,940,64,30,'700');c.font='700 '+s+'px '+CV_SANS;c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=12;c.fillStyle='#fff';c.fillText(o.shop,W/2,1820);c.shadowColor='transparent';c.shadowBlur=0}
+}
+function cvDownload(){
+  const cv=$('#cvcan');if(!cv)return;
+  try{cv.toBlob(async b=>{if(!b){toast('Не удалось сохранить картинку');return}
+    const name='oblozhka-tiktok.jpg',file=new File([b],name,{type:'image/jpeg'});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Обложка сохранена');
+  },'image/jpeg',.92)}catch(e){toast('Ошибка: '+(e&&e.message||e))}
 }
 
 /* ============ Публикация товара в Telegram-канал (токен хранится только в этом браузере, в коде его нет) ============ */
