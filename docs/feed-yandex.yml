@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-09T12:52"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-09T12:56"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5303,7 +5303,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
 
  Хранить в холодильнике. Срок годности: 3 года с даты изготовления.
 Перед применением для детей рекомендуется консультация специалиста.</description></offer>
-<offer id="prodvitagumkollagen" available="true"><url>https://muslimshop.kz/p/prod-vitagum-kollagen.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-beauty</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-kollagen-690d04fe861d.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Kollagen с коллагеном, 40 шт, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Kollagen — вкусный жевательный мармелад-мишки с коллагеном для красоты изнутри.
+<offer id="MS69295" available="true"><url>https://muslimshop.kz/p/prod-vitagum-kollagen.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-kollagen-690d04fe861d.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Kollagen с коллагеном, 40 шт, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Kollagen — вкусный жевательный мармелад-мишки с коллагеном для красоты изнутри.
 
  Основное действие и преимущества:
 • Поддержка упругости и увлажнённости кожи
