@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-09T13:03"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-09T19:15"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5393,7 +5393,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: детям с 3 лет — 1–2 мармеладки в день, взрослым — 2–3 мармеладки в день во время еды. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="MS69299" available="true"><url>https://muslimshop.kz/p/prod-vitagum-detox.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-detox-70daefdd532d.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Detox, 40 шт, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Detox — жевательный мармелад-мишки с фруктами для мягкого очищения организма.
+<offer id="MS69299" available="true"><url>https://muslimshop.kz/p/prod-vitagum-detox.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-detox-70daefdd532d.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Detox, 40 шт, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Detox — жевательный мармелад-мишки с фруктами для мягкого очищения организма.
 
  Основное действие и преимущества:
 • Помогает выводить токсины
