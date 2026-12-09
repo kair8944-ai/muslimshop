@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-09T12:56"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-09T13:03"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5281,7 +5281,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении грудью и хронических заболеваниях. Не превышайте рекомендуемую дозу и длительность приёма. Противопоказано при индивидуальной непереносимости компонентов. Хранить в недоступном для детей месте.
  В наличии в MUSLIM SHOP — Атырау, ТД «Дина», бутик №24. Заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="prodkoklushsamads100" available="true"><url>https://muslimshop.kz/p/prod-koklush-samads-100g.html</url><price>10000</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-koklush-samads-100g-5b265151b1a9.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Коклюш Samad's, натуральная смесь для детей и взрослых, 100 г</name><vendor>Samad's</vendor><description>«Коклюш» Samad's — нежная натуральная смесь мягкой консистенции на основе козьего и гусиного жира, прополиса, живицы сосны, натурального мёда и сока алоэ. Подходит для детей с рождения и для взрослых.
+<offer id="MS69298" available="true"><url>https://muslimshop.kz/p/prod-koklush-samads-100g.html</url><price>10000</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-koklush-samads-100g-5b265151b1a9.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Коклюш Samad's, натуральная смесь для детей и взрослых, 100 г</name><vendor>Samad's</vendor><description>«Коклюш» Samad's — нежная натуральная смесь мягкой консистенции на основе козьего и гусиного жира, прополиса, живицы сосны, натурального мёда и сока алоэ. Подходит для детей с рождения и для взрослых.
 
  Основное действие и преимущества:
 • Мягко обволакивает горло и смягчает раздражение
@@ -5318,7 +5318,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: детям с 3 лет — 1–2 мармеладки в день, взрослым — 2–3 мармеладки в день во время еды. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="prodvitagumgranat" available="true"><url>https://muslimshop.kz/p/prod-vitagum-granat.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-granat-19e0cb2c6daa.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Organic с гранатовым соком, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Organic с гранатовым соком — вкусный и полезный мармелад-мишки для детей и взрослых.
+<offer id="MS80255" available="true"><url>https://muslimshop.kz/p/prod-vitagum-granat.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-granat-19e0cb2c6daa.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Organic с гранатовым соком, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Organic с гранатовым соком — вкусный и полезный мармелад-мишки для детей и взрослых.
 
  Основное действие и преимущества:
 • Натуральный гранатовый сок в составе
@@ -5333,7 +5333,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: детям с 3 лет — 1–2 мармеладки в день, взрослым — 2–3 мармеладки в день во время еды. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="prodvitagummagniyb6" available="true"><url>https://muslimshop.kz/p/prod-vitagum-magniy-b6.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-magniy-b6-3f3010dd950f.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Витаминный мармелад VITAGUM Магний + B6, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Vitamin Магний + B6 — витаминный мармелад-мишки для детей и взрослых.
+<offer id="MS80254" available="true"><url>https://muslimshop.kz/p/prod-vitagum-magniy-b6.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-magniy-b6-3f3010dd950f.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Витаминный мармелад VITAGUM Магний + B6, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Vitamin Магний + B6 — витаминный мармелад-мишки для детей и взрослых.
 
  Основное действие и преимущества:
 • Поддержка нервной системы
@@ -5348,7 +5348,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: детям с 3 лет — 1–2 мармеладки в день, взрослым — 2–3 мармеладки в день во время еды. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="prodvitagumchernyjtm" available="true"><url>https://muslimshop.kz/p/prod-vitagum-chernyj-tmin.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-chernyj-tmin-7b8b27636cd7.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Organic с чёрным тмином, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Organic с чёрным тмином — вкусный и полезный мармелад-мишки для детей и взрослых.
+<offer id="MS80350" available="true"><url>https://muslimshop.kz/p/prod-vitagum-chernyj-tmin.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-chernyj-tmin-7b8b27636cd7.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Organic с чёрным тмином, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Organic с чёрным тмином — вкусный и полезный мармелад-мишки для детей и взрослых.
 
  Основное действие и преимущества:
 • Чёрный тмин — сунна и известное природное средство
@@ -5363,7 +5363,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: детям с 3 лет — 1–2 мармеладки в день, взрослым — 2–3 мармеладки в день во время еды. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="prodvitagumomega3dha" available="true"><url>https://muslimshop.kz/p/prod-vitagum-omega-3-dha.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-omega-3-dha-373f0199a5b7.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Детский мармелад VITAGUM Омега-3 DHA, 40 шт, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Omega 3 DHA — жевательный мармелад-мишки с Омега-3 для детей и взрослых.
+<offer id="MS80253" available="true"><url>https://muslimshop.kz/p/prod-vitagum-omega-3-dha.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-omega-3-dha-373f0199a5b7.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Детский мармелад VITAGUM Омега-3 DHA, 40 шт, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Omega 3 DHA — жевательный мармелад-мишки с Омега-3 для детей и взрослых.
 
  Основное действие и преимущества:
 • Поддержка работы мозга, памяти и внимания
@@ -5378,7 +5378,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: детям с 3 лет — 1–2 мармеладки в день, взрослым — 2–3 мармеладки в день во время еды. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="prodvitagumaloevera" available="true"><url>https://muslimshop.kz/p/prod-vitagum-aloe-vera.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-aloe-vera-d3fdd36e181f.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Organic с алоэ вера, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Organic с алоэ вера — вкусный и полезный мармелад-мишки для детей и взрослых.
+<offer id="MS80650" available="true"><url>https://muslimshop.kz/p/prod-vitagum-aloe-vera.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-aloe-vera-d3fdd36e181f.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Organic с алоэ вера, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Organic с алоэ вера — вкусный и полезный мармелад-мишки для детей и взрослых.
 
  Основное действие и преимущества:
 • Экстракт алоэ вера в составе
@@ -5393,7 +5393,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: детям с 3 лет — 1–2 мармеладки в день, взрослым — 2–3 мармеладки в день во время еды. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="prodvitagumdetox" available="true"><url>https://muslimshop.kz/p/prod-vitagum-detox.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-detox-70daefdd532d.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Detox, 40 шт, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Detox — жевательный мармелад-мишки с фруктами для мягкого очищения организма.
+<offer id="MS69299" available="true"><url>https://muslimshop.kz/p/prod-vitagum-detox.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-detox-70daefdd532d.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Detox, 40 шт, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Detox — жевательный мармелад-мишки с фруктами для мягкого очищения организма.
 
  Основное действие и преимущества:
 • Помогает выводить токсины
@@ -5408,7 +5408,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: детям с 3 лет — 1–2 мармеладки в день, взрослым — 2–3 мармеладки в день во время еды. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="prodvitagumchernika" available="true"><url>https://muslimshop.kz/p/prod-vitagum-chernika.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-chernika-df4f9aefb556.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Organic с экстрактом черники, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Organic с экстрактом черники — вкусный и полезный мармелад-мишки для детей и взрослых.
+<offer id="MS42226" available="true"><url>https://muslimshop.kz/p/prod-vitagum-chernika.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-vef2js</categoryId><picture>https://muslimshop.kz/img/prod-vitagum-chernika-df4f9aefb556.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мармелад VITAGUM Organic с экстрактом черники, 150 г</name><vendor>VITAGUM</vendor><description>VITAGUM Organic с экстрактом черники — вкусный и полезный мармелад-мишки для детей и взрослых.
 
  Основное действие и преимущества:
 • Поддержка зрения
