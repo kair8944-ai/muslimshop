@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-04T21:31"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-09T12:37"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -1813,7 +1813,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении и приёме лекарств. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS950" available="true"><url>https://muslimshop.kz/p/prod-1790256144265.html</url><price>6500</price><currencyId>KZT</currencyId><categoryId>cat-misc</categoryId><picture>https://muslimshop.kz/img/prod-1790256144265-92986df4ee41.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Витаминно-минеральный комплекс для роста Uzmax Buhara, 90 капсул</name><vendor>Uzmax (Buhara)</vendor><description>Uzmax Buhara — турецкий витаминно-минеральный комплекс на основе цельнозерновой муки для подростков и молодых людей, которые хотят поддержать рост и крепость костей.
+<offer id="MS950" available="true"><url>https://muslimshop.kz/p/prod-1790256144265.html</url><price>7000</price><currencyId>KZT</currencyId><categoryId>cat-misc</categoryId><picture>https://muslimshop.kz/img/prod-1790256144265-92986df4ee41.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Витаминно-минеральный комплекс для роста Uzmax Buhara, 90 капсул</name><vendor>Uzmax (Buhara)</vendor><description>Uzmax Buhara — турецкий витаминно-минеральный комплекс на основе цельнозерновой муки для подростков и молодых людей, которые хотят поддержать рост и крепость костей.
 
  Чем хорош:
 • Кальций и магний поддерживают кости и зубы
@@ -5281,4 +5281,26 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении грудью и хронических заболеваниях. Не превышайте рекомендуемую дозу и длительность приёма. Противопоказано при индивидуальной непереносимости компонентов. Хранить в недоступном для детей месте.
  В наличии в MUSLIM SHOP — Атырау, ТД «Дина», бутик №24. Заказ через WhatsApp, доставка по Казахстану.</description></offer>
+<offer id="prodkoklushsamads100" available="true"><url>https://muslimshop.kz/p/prod-koklush-samads-100g.html</url><price>10000</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-koklush-samads-100g-5b265151b1a9.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Коклюш Samad's, натуральная смесь для детей и взрослых, 100 г</name><vendor>Samad's</vendor><description>«Коклюш» Samad's — нежная натуральная смесь мягкой консистенции на основе козьего и гусиного жира, прополиса, живицы сосны, натурального мёда и сока алоэ. Подходит для детей с рождения и для взрослых.
+
+ Основное действие и преимущества:
+• Мягко обволакивает горло и смягчает раздражение
+• Помогает успокоить кашель и облегчает отхождение мокроты
+• Поддерживает иммунитет в сезон простуд
+• Натуральный состав, продукт Халал
+
+ Состав: козий жир, гусиный жир, натуральный прополис, живица сосны, мёд натуральный, сок алоэ.
+
+ Форма выпуска: смесь в баночке, 100 г.
+
+ Способ применения (3 раза в день после еды):
+• Дети с 2 месяцев — по 1 капле
+• Дети с 3 месяцев — по 3 капли
+• Дети с 6 месяцев — по 5 капель
+• Дети с 1 года — по ½ чайной ложки
+• Взрослые — по 1 чайной ложке
+Можно разбавлять в тёплой, чуть горячей воде.
+
+ Хранить в холодильнике. Срок годности: 3 года с даты изготовления.
+Перед применением для детей рекомендуется консультация специалиста.</description></offer>
 </offers></shop></yml_catalog>
