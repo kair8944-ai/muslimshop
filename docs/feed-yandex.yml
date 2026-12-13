@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10T13:48"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-13T11:49"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -1291,7 +1291,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении и приёме лекарств. Не рекомендуется при беременности и детям до 12 лет. Не превышайте рекомендуемую дозу. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS152" available="true"><url>https://muslimshop.kz/p/prod-1789672890254.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-1789672741016</categoryId><picture>https://muslimshop.kz/img/prod-1789672890254-173d3bbae882.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Капсулы для набора массы и энергии Samyun Wan (20 капсул)</name><description>Samyun Wan — капсулы на растительной основе для тех, кто хочет набрать вес и мышечную массу: худощавым людям и тем, кто активно тренируется.
+<offer id="MS152" available="true"><url>https://muslimshop.kz/p/prod-1789672890254.html</url><price>3000</price><currencyId>KZT</currencyId><categoryId>cat-1789672741016</categoryId><picture>https://muslimshop.kz/img/prod-1789672890254-173d3bbae882.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Капсулы для набора массы и энергии Samyun Wan (20 капсул)</name><description>Samyun Wan — капсулы на растительной основе для тех, кто хочет набрать вес и мышечную массу: худощавым людям и тем, кто активно тренируется.
 
  Чем хорош:
 • Способствует хорошему аппетиту
