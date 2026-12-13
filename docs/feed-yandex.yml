@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-13T12:57"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-14T00:57"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -2674,7 +2674,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  Перед применением внимательно прочитайте инструкцию и проконсультируйтесь с врачом, особенно при беременности, кормлении, у детей и при хронических заболеваниях носа. Не применять при индивидуальной непереносимости компонентов. Если симптомы не проходят — обратитесь к специалисту. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS967" available="true"><url>https://muslimshop.kz/p/prod-1790062325280.html</url><price>6500</price><oldprice>7000</oldprice><currencyId>KZT</currencyId><categoryId>cat-misc</categoryId><picture>https://muslimshop.kz/img/prod-1790062325280-30bffa17d1a6.jpg</picture><picture>https://muslimshop.kz/img/prod-1790062325280-0486bd3dc7c8.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Насальный спрей Aller Stop Комплексная защита от аллергии и простуды</name><vendor>Aller Stop</vendor><description>Aller Stop — назальный спрей с растительными экстрактами для комфортного дыхания в сезон аллергии и простуд. Удобный формат для всей семьи.
+<offer id="MS967" available="false"><url>https://muslimshop.kz/p/prod-1790062325280.html</url><price>6500</price><oldprice>7000</oldprice><currencyId>KZT</currencyId><categoryId>cat-misc</categoryId><picture>https://muslimshop.kz/img/prod-1790062325280-30bffa17d1a6.jpg</picture><picture>https://muslimshop.kz/img/prod-1790062325280-0486bd3dc7c8.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Насальный спрей Aller Stop Комплексная защита от аллергии и простуды</name><vendor>Aller Stop</vendor><description>Aller Stop — назальный спрей с растительными экстрактами для комфортного дыхания в сезон аллергии и простуд. Удобный формат для всей семьи.
 
  Чем хорош:
 • Помогает облегчить заложенность носа, зуд и чихание
