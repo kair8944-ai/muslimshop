@@ -5685,6 +5685,22 @@ html[data-theme="dark"] body .crumbs a{color:#E3C285}
  html[data-theme="dark"] #bnav svg{width:27px;height:27px}
 }
 /* ===== /PREMIUM DARK v1 ===== */
+
+/* ===== PREMIUM DARK v2 — мобильные исправления (2026-12-15). Откат: удалить блок ===== */
+@media(max-width:759px){
+ /* меню поверх нижней панели и шапки */
+ #drawer{z-index:120!important}
+ /* липкая панель товара не закрывает «Артикул» и кнопки внизу */
+ .spacer{height:150px!important}
+ /* уведомление «Добавлено в корзину» над липкой панелью */
+ body:has(.sticky-buy) #toast{top:auto!important;bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;z-index:130!important}
+ /* названия в каталоге — до 4 строк */
+ html body .grid .card.fl .flnm{-webkit-line-clamp:4!important;font-size:16px!important}
+ /* карусели на главной: видна одна карточка целиком и край следующей */
+ html body .grid.rail.big .card.fl,html body .grid.rail.big .card.v2,html body #app:has(.hero2) .grid.rail.big .card.v2:nth-child(n){flex:0 0 74%!important;max-width:none}
+ html body .grid.rail.big{scroll-padding-left:0;padding-right:16px}
+}
+/* ===== /PREMIUM DARK v2 ===== */
 </style>
 
 </body>
