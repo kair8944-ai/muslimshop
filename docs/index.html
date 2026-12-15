@@ -3939,7 +3939,9 @@ function vdAutoPal(im,fallback){
   }catch(e){return fallback}
 }
 /* карточка товара: белая плашка со скруглением и мягкой тенью, рисуется один раз */
-const VD_CARD={single:[720,760],set:[700,760],big:[900,1200]};
+const VD_CARD={single:[720,760],set:[700,760],big:[1000,1340]};
+/* для сторис из нескольких товаров берём полное фото, а не миниатюру 360px */
+async function vdFullSrc(q){try{const f=await getFull(q.id);const s=f&&((f.images&&f.images[0])||f.img);if(s)return s}catch(e){}return q.img}
 function vdSprite(im,box,pal){
   const src=vdTrim(im),[cw,ch]=box,pad=70,cv=document.createElement('canvas');cv.width=cw+pad*2;cv.height=ch+pad*2+40;
   const c=cv.getContext('2d');c.imageSmoothingQuality='high';const R=40;
@@ -3964,11 +3966,11 @@ async function vdAssets(){
   if(tpl!=='set'){for(const i of sel.slice(1,5)){try{slides.push(vdSprite(await sgLoad(srcs[i]),box,pal))}catch(e){}}}
   if(tpl==='set'){
     const chosen=(VD.setIds||[]).map(id=>DB.products.find(q=>q.id===id)).filter(q=>q&&q.img);
-    for(const q of chosen){if(items.length>=(VD.multi?VD_PER:4))break;try{const im=await sgLoad(q.img);items.push({p:q,spr:vdSprite(im,box,pal)})}catch(e){}}
+    for(const q of chosen){if(items.length>=(VD.multi?VD_PER:4))break;try{const im=await sgLoad(await vdFullSrc(q));items.push({p:q,spr:vdSprite(im,box,pal)})}catch(e){}}
     const pool=chosen.length?[]:DB.products.filter(q=>q.id!==p.id&&q.status==='in'&&q.img&&q.cat===p.cat);
     const more=chosen.length?[]:DB.products.filter(q=>q.id!==p.id&&q.status==='in'&&q.img&&q.cat!==p.cat&&(q.popular||q.featured));
     const pick=pool.sort((a,b)=>(b.popular+b.featured)-(a.popular+a.featured)||Math.random()-.5).concat(more.sort(()=>Math.random()-.5));
-    for(const q of pick){if(items.length>=3)break;try{const im=await sgLoad(q.img);items.push({p:q,spr:vdSprite(im,box,pal)})}catch(e){}}
+    for(const q of pick){if(items.length>=3)break;try{const im=await sgLoad(await vdFullSrc(q));items.push({p:q,spr:vdSprite(im,box,pal)})}catch(e){}}
   }
   const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
   const parts=Array.from({length:26},()=>({x:rnd()*1080,y:120+rnd()*1600,r:8+rnd()*16,ph:rnd()*6.28,sp:.6+rnd()*1.4}));
@@ -4056,10 +4058,10 @@ function vdFrame(c,A,t){
       const G=A.seg||2.6,s0=.3+i*G,kin=vdEo(vdPr(t,s0,s0+.55)),kout=i===A.items.length-1?0:vdEo(vdPr(t,s0+G-.45,s0+G));
       if(kin<=0||kout>=1)return;const ox=(1-kin)*1100-kout*1100;
       c.save();c.translate(ox,0);
-      const BG=A.big,ny=BG?1520:1290;vdDrawSpr(c,it.spr,540,(BG?842:740)+Math.sin(t*2)*(BG?5:8),1,1,t);
+      const BG=A.big,ny=BG?1668:1290;vdDrawSpr(c,it.spr,540,(BG?920:740)+Math.sin(t*2)*(BG?5:8),1,1,t);
       c.fillStyle=P.txt;const N=vdNameLines(c,vdName(it.p,A.lang),BG?960:860,BG?54:60);N.l.forEach((l,j)=>c.fillText(l,540,ny+j*N.f*1.18));
       if(A.showPrice&&it.p.price>0)vdPill(c,money(it.p.price),540,ny+N.l.length*N.f*1.18-(BG?18:-10),BG?'700 64px '+VD_SANS:'700 76px '+VD_SANS,P.acc,P.accTxt,BG?50:60,BG?98:116);
-      c.fillStyle=P.sub;c.font='700 34px '+VD_SANS;c.fillText((i+1)+' / '+A.items.length,540,BG?1830:1700);
+      if(!BG){c.fillStyle=P.sub;c.font='700 34px '+VD_SANS;c.fillText((i+1)+' / '+A.items.length,540,1700)}
       c.restore();
     });
     vdEnd(c,A,t);return;
@@ -4102,7 +4104,7 @@ function vdMusic(ctx,out,dur){
     const arp=[ch[0]*2,ch[1]*2,ch[2]*2,ch[1]*2,ch[0]*4,ch[2]*2,ch[1]*2,ch[2]*2];arp.forEach((f,i)=>{const a=at+i*bar/8;if(a<t0+dur-.3)note(f,a,.5,'sine',.07)})}
 }
 /* окно */
-const VD_W=720,VD_H=1280;
+const VD_W=1080,VD_H=1920;
 function vdClose(){VD.run++;try{VD.rec&&VD.rec.state!=='inactive'&&VD.rec.stop()}catch(e){}VD.rec=null;const m=document.getElementById('vdmodal');if(m)m.remove()}
 function vdUI(){
   const m=document.getElementById('vdmodal');if(!m)return;
@@ -4195,7 +4197,7 @@ async function vdRecord(){
     const run=++VD.run;const A=VD.A||await vdAssets();VD.A=A;
     const c=cv.getContext('2d'),vs=cv.captureStream(30),chunks=[];
     const stream=actx?new MediaStream([...vs.getVideoTracks(),...adest.stream.getAudioTracks()]):vs;
-    const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});VD.rec=rec;
+    const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000});VD.rec=rec;
     rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     const done=new Promise(res=>{rec.onstop=res});
     c.setTransform(VD_W/1080,0,0,VD_H/1920,0,0);vdFrame(c,A,0);
