@@ -3611,10 +3611,10 @@ async function rlDraw(p,imgs,st0,opt){
   /* кадр 1: обложка (логотип, фото, категория, название) */
   {
     const {cv,c}=base();
-    if(logo)c.drawImage(logo,W/2-42,190,84,84);
+    
     const N=fitName(c,CW,2,66,44),textH=(catT?46:0)+N.l.length*N.lh+10;
-    const f=fit(ims[0],CW,1200-textH-30),total=f.dh+30+textH,y0=300+Math.round((1200-total)/2);
-    const r=photo(c,ims[0],SX,y0,CW,f.dh);badge(c,r);
+    const PW=W-60,f=fit(ims[0],PW,1560-textH-30),total=f.dh+30+textH,y0=70+Math.round((1560-total)/2);
+    const r=photo(c,ims[0],30,y0,PW,f.dh);badge(c,r);
     let y=r.py+r.dh+30;
     if(catT){c.fillStyle=st.sub;c.font='700 28px '+SANS;c.fillText(catT,W/2,y+30);y+=46}
     c.fillStyle=st.txt;c.font='700 '+N.f+'px '+SERIF;
@@ -3623,14 +3623,14 @@ async function rlDraw(p,imgs,st0,opt){
   }
   /* кадры с фото товара крупно, без текста (если фото одно, оно повторяется один раз) */
   const extra=ims.length>1?ims.slice(1,showPrice?2:3):[ims[0]];
-  for(const im of extra){const {cv,c}=base();photo(c,im,110,250,W-220,1280);frames.push(cv)}
+  for(const im of extra){const {cv,c}=base();photo(c,im,30,60,W-60,1640);frames.push(cv)}
   /* кадр с ценой (если цена включена) */
   if(showPrice){
     const {cv,c}=base(),N=fitName(c,CW,2,52,40),pr=money(p.price),hasOld=p.old>p.price,pillH=170;
     c.font='700 112px '+SANS;const pw=c.measureText(pr).width+150;
     const textH=N.l.length*N.lh+(hasOld?74:0)+24+pillH;
-    const f=fit(ims[0],CW,Math.min(1200-textH-40,760)),total=f.dh+40+textH,y0=300+Math.round((1200-total)/2);
-    const r=photo(c,ims[0],SX,y0,CW,f.dh);
+    const PW=W-60,f=fit(ims[0],PW,1600-textH-40),total=f.dh+40+textH,y0=70+Math.round((1600-total)/2);
+    const r=photo(c,ims[0],30,y0,PW,f.dh);
     let y=r.py+r.dh+40;
     c.fillStyle=st.txt;c.font='700 '+N.f+'px '+SERIF;
     N.l.forEach((l,i)=>c.fillText(l,W/2,y+(i+1)*N.lh-Math.round(N.lh*.2)));
@@ -3939,14 +3939,14 @@ function vdAutoPal(im,fallback){
   }catch(e){return fallback}
 }
 /* карточка товара: белая плашка со скруглением и мягкой тенью, рисуется один раз */
-const VD_CARD={single:[720,760],set:[700,760],big:[1000,1340]};
+const VD_CARD={single:[1048,1400],set:[700,760],big:[1048,1400]};
 /* для сторис из нескольких товаров берём полное фото, а не миниатюру 360px */
 async function vdFullSrc(q){try{const f=await getFull(q.id);const s=f&&((f.images&&f.images[0])||f.img);if(s)return s}catch(e){}return q.img}
 function vdSprite(im,box,pal){
   const src=vdTrim(im),[cw,ch]=box,pad=70,cv=document.createElement('canvas');cv.width=cw+pad*2;cv.height=ch+pad*2+40;
   const c=cv.getContext('2d');c.imageSmoothingQuality='high';const R=40;
   c.save();c.shadowColor=pal.light?'rgba(0,0,0,.16)':'rgba(0,0,0,.42)';c.shadowBlur=pal.light?34:46;c.shadowOffsetY=16;c.fillStyle='#fff';sgRR(c,pad,pad,cw,ch,R);c.fill();c.restore();
-  const ip=cw>=880?0:Math.round(Math.min(cw,ch)*.07),sc=Math.min((cw-ip*2)/src.width,(ch-ip*2)/src.height),dw=Math.round(src.width*sc),dh=Math.round(src.height*sc);
+  const ip=cw>=840?0:Math.round(Math.min(cw,ch)*.07),sc=Math.min((cw-ip*2)/src.width,(ch-ip*2)/src.height),dw=Math.round(src.width*sc),dh=Math.round(src.height*sc);
   c.save();sgRR(c,pad,pad,cw,ch,R);c.clip();c.drawImage(sgScale(src,dw,dh),pad+(cw-dw)/2,pad+(ch-dh)/2,dw,dh);c.restore();
   c.strokeStyle=pal.light?'rgba(0,0,0,.08)':pal.acc;c.lineWidth=pal.light?2:4;sgRR(c,pad,pad,cw,ch,R);c.stroke();
   return {cv,dw:cw,dh:ch,pad,R};
@@ -4053,44 +4053,43 @@ function vdLogo(c,A,t){if(!A.o.logo||!A.logo)return;const k=vdPr(t,.2,.8);if(k<=
 function vdFrame(c,A,t){
   vdBg(c,A,t);vdLogo(c,A,t);const P=A.pal;c.textAlign='center';c.textBaseline='alphabetic';
   if(A.tpl==='set'){
-    const kb=A.o.badge?vdPr(t,.1,.6):0;c.globalAlpha=kb;if(kb>0)vdPill(c,A.badge+(A.cat?' • '+A.cat:''),540,150-(1-vdEb(kb))*200,'700 40px '+VD_SANS,P.acc,P.accTxt,44,84);c.globalAlpha=1;
     A.items.forEach((it,i)=>{
       const G=A.seg||2.6,s0=.3+i*G,kin=vdEo(vdPr(t,s0,s0+.55)),kout=i===A.items.length-1?0:vdEo(vdPr(t,s0+G-.45,s0+G));
       if(kin<=0||kout>=1)return;const ox=(1-kin)*1100-kout*1100;
       c.save();c.translate(ox,0);
-      const BG=A.big,ny=BG?1668:1290;vdDrawSpr(c,it.spr,540,(BG?920:740)+Math.sin(t*2)*(BG?5:8),1,1,t);
+      const BG=A.big,ny=BG?1560:1290;vdDrawSpr(c,it.spr,540,(BG?740:740)+Math.sin(t*2)*(BG?4:8),1,1,t);
       c.fillStyle=P.txt;const N=vdNameLines(c,vdName(it.p,A.lang),BG?960:860,BG?54:60);N.l.forEach((l,j)=>c.fillText(l,540,ny+j*N.f*1.18));
       if(A.showPrice&&it.p.price>0)vdPill(c,money(it.p.price),540,ny+N.l.length*N.f*1.18-(BG?18:-10),BG?'700 64px '+VD_SANS:'700 76px '+VD_SANS,P.acc,P.accTxt,BG?50:60,BG?98:116);
       if(!BG){c.fillStyle=P.sub;c.font='700 34px '+VD_SANS;c.fillText((i+1)+' / '+A.items.length,540,1700)}
       c.restore();
     });
+    {const kb=A.o.badge?vdPr(t,.1,.6):0;c.globalAlpha=kb;if(kb>0)vdPill(c,A.badge+(A.cat?' • '+A.cat:''),540,96-(1-vdEb(kb))*200,'700 40px '+VD_SANS,P.acc,P.accTxt,44,84);c.globalAlpha=1}
     vdEnd(c,A,t);return;
   }
-  const kb=A.o.badge?vdPr(t,.15,.75):0;
-  if(kb>0){c.globalAlpha=kb;vdPill(c,A.badge,540,150-(1-vdEb(kb))*260,'700 46px '+VD_SANS,P.acc,P.accTxt,50,92);c.globalAlpha=1}
-  const kp=vdPr(t,.35,1.25),sc=(.55+.45*vdEb(kp))*(1+.03*t/A.dur),cy=660+(1-vdEo(kp))*260+Math.sin(t*2)*9*kp;
+  const kp=vdPr(t,.35,1.25),sc=(.55+.45*vdEb(kp))*(1+.03*t/A.dur),cy=740+(1-vdEo(kp))*260+Math.sin(t*2)*4*kp;
   if(A.tpl!=='set'&&A.slides.length>1){
     const seg=2.4,n=A.slides.length,u=Math.max(0,Math.min(t,A.end-.2)-1.3),k=Math.floor(u/seg),i=k%n,f=u-k*seg,sw=(k+1)*seg+1.3<A.end?vdEo(vdPr(f,seg-.45,seg)):0;
     vdDrawSpr(c,A.slides[i],540-sw*1100,cy,sc,vdCl(kp*1.6),t);
     if(sw>0)vdDrawSpr(c,A.slides[(i+1)%n],540+(1-sw)*1100,cy,sc,1,t);
     c.fillStyle=P.sub;c.font='700 30px '+VD_SANS;c.globalAlpha=vdCl(kp);
-    for(let j=0;j<n;j++){c.beginPath();c.arc(540+(j-(n-1)/2)*34,1072,j===i?9:6,0,Math.PI*2);c.fill()}c.globalAlpha=1;
+    for(let j=0;j<n;j++){c.beginPath();c.arc(540+(j-(n-1)/2)*34,1475,j===i?9:6,0,Math.PI*2);c.fill()}c.globalAlpha=1;
   }else vdDrawSpr(c,A.items[0].spr,540,cy,sc,vdCl(kp*1.6),t);
+  {const kb=A.o.badge?vdPr(t,.15,.75):0;if(kb>0){c.globalAlpha=kb;vdPill(c,A.badge,540,96-(1-vdEb(kb))*260,'700 46px '+VD_SANS,P.acc,P.accTxt,50,92);c.globalAlpha=1}}
   if(A.o.disc&&A.old&&A.tpl!=='set'){
-    const kd=vdPr(t,1.2,1.7);if(kd>0){c.save();c.translate(880,385);c.rotate((1-vdEb(kd))*-1.2+Math.sin(t*3)*.05);c.scale(vdEb(kd),vdEb(kd));
+    const kd=vdPr(t,1.2,1.7);if(kd>0){c.save();c.translate(890,330);c.rotate((1-vdEb(kd))*-1.2+Math.sin(t*3)*.05);c.scale(vdEb(kd),vdEb(kd));
       c.fillStyle=P.acc;c.beginPath();for(let i=0;i<24;i++){const r=i%2?118:136,an=i*Math.PI/12;c.lineTo(Math.cos(an)*r,Math.sin(an)*r)}c.closePath();c.fill();
       c.fillStyle=P.accTxt;c.font='700 70px '+VD_SANS;c.textAlign='center';c.fillText('-'+Math.round((A.p.old-A.p.price)*100/A.p.old)+'%',0,24);c.restore()}
   }
   const kn=vdPr(t,1.25,1.9);
-  if(kn>0){c.globalAlpha=kn;c.fillStyle=P.txt;const N=vdNameLines(c,vdName(A.p,A.lang),900,60),y0=1140+(1-vdEo(kn))*40;N.l.forEach((l,j)=>c.fillText(l,540,y0+j*N.f*1.16));c.globalAlpha=1}
+  if(kn>0){c.globalAlpha=kn;c.fillStyle=P.txt;const N=vdNameLines(c,vdName(A.p,A.lang),900,60),y0=1548+(1-vdEo(kn))*40;N.l.forEach((l,j)=>c.fillText(l,540,y0+j*N.f*1.16));c.globalAlpha=1}
   (A.o.pts?A.pts:[]).forEach((s,i)=>{
     const k=vdPr(t,2.2+i*.55,2.7+i*.55);if(k<=0)return;const e=vdEo(k);c.globalAlpha=e;
-    c.font='700 36px '+VD_SANS;const L=sgWrap(c,s,820,1)[0],w=c.measureText(L).width+124,x=540-w/2-(1-e)*160,y=1262+i*88;
+    c.font='700 36px '+VD_SANS;const L=sgWrap(c,s,820,1)[0],w=c.measureText(L).width+124,x=540-w/2-(1-e)*160,y=1648+i*78;
     c.fillStyle=P.light?'rgba(0,0,0,.06)':'rgba(255,255,255,.13)';sgRR(c,x,y,w,72,36);c.fill();
     c.fillStyle=P.acc;c.beginPath();c.arc(x+42,y+36,21,0,Math.PI*2);c.fill();c.fillStyle=P.accTxt;c.font='700 28px '+VD_SANS;c.textAlign='center';c.fillText('✓',x+42,y+46);
     c.fillStyle=P.txt;c.font='700 36px '+VD_SANS;c.textAlign='left';c.fillText(L,x+80,y+48);c.textAlign='center';c.globalAlpha=1;
   });
-  vdPrice(c,A,A.p,t,Math.min(4.2,A.end-1.2),(A.old&&(A.tpl==='sale'||A.tpl==='clean'||A.tpl==='lux'))?1640:1600);
+  vdPrice(c,A,A.p,t,Math.min(4.2,A.end-1.2),(A.old&&(A.tpl==='sale'||A.tpl==='clean'||A.tpl==='lux'))?1330:1310);
   vdEnd(c,A,t);
 }
 /* 🎵 спокойная фоновая мелодия, сочиняется прямо в браузере (без чужих треков и авторских прав) */
