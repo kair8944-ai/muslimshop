@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T18:21"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-21T18:56"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5513,6 +5513,23 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Сертификат Халал, подходит веганам, кошер. Произведено в США по стандарту GMP.
 
  Способ применения: взрослым по 1 капсуле в день, желательно во время еды. Не для беременных и кормящих. При приёме лекарств (особенно влияющих на свёртываемость крови, антидепрессантов, противосудорожных), болезнях печени, нарушениях свёртываемости или перед операцией — только после консультации врача. Перед применением рекомендуется консультация специалиста.
+
+ Хранить в сухом прохладном месте.</description></offer>
+<offer id="MS12113" available="true"><url>https://muslimshop.kz/p/prod-nutraxin-womens-multivitamin-60.html</url><price>1</price><currencyId>KZT</currencyId><categoryId>cat-women</categoryId><picture>https://muslimshop.kz/img/prod-nutraxin-womens-multivitamin-60-4c250370a18e.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Nutraxin Women's Multi Vitamin Complex — мультивитамины для женщин (60 таблеток)</name><vendor>Nutraxin Vitals (Турция)</vendor><description>Nutraxin Women's Multi Vitamin Complex — комплекс витаминов, минералов и растительных экстрактов, созданный специально для женщин (Турция).
+
+ Основное действие и преимущества:
+• 14 витаминов: A, C, D3, E, полный комплекс группы B (B12 в форме метилкобаламина), холин и инозитол
+• 8 минералов: кальций 500 мг, железо 11 мг (бисглицинат), цинк, селен, хром, медь, марганец, молибден
+• Железо помогает уменьшить усталость, кальций нужен для здоровых костей
+• Антиоксиданты: альфа-липоевая кислота, ресвератрол, экстракты черники, зелёного чая и томата
+• Растительные экстракты: витекс (прутняк) 40 мг, корейский женьшень 20 мг, хвощ полевой
+• Таблетки с постепенным высвобождением
+
+ Форма выпуска: 60 таблеток (на 30 дней).
+
+ Сертификат Халал (все продукты Nutraxin), производство по стандарту GMP. Без сахара, соли, крахмала, дрожжей, глютена, сои, кукурузы и молочных продуктов, без красителей, консервантов и подсластителей.
+
+ Способ применения: взрослым по 2 таблетки в день, запивая большим количеством воды. Не превышать рекомендуемую дозу. При беременности, кормлении грудью и приёме лекарств — после консультации врача. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
 </offers></shop></yml_catalog>
