@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T12:56"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-21T17:47"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5483,4 +5483,20 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: взрослым по 1 таблетке в день во время еды. Не превышать дозу. При беременности, кормлении и приёме лекарств — проконсультируйтесь с врачом. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте, при комнатной температуре, в недоступном для детей месте.</description></offer>
+<offer id="MS75457" available="true"><url>https://muslimshop.kz/p/prod-21st-century-ginkgo-biloba-60.html</url><price>8000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-21st-century-ginkgo-biloba-60-aedc65e2a233.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>21st Century Гинкго Билоба 60 мг — для памяти и внимания (60 вегетарианских капсул)</name><vendor>21st Century (США)</vendor><description>21st Century Ginkgo Biloba Extract — стандартизированный экстракт листьев гинкго билоба, 60 мг в капсуле.
+
+ Основное действие и преимущества:
+• Традиционно применяется для поддержки мозга, памяти и умственной работоспособности
+• Стандартизированный экстракт листьев гинкго 60 мг
+• Вегетарианские капсулы, подходит веганам
+• Без ГМО и глютена, без добавленного сахара, соли, консервантов, искусственных красителей и ароматизаторов
+• Лабораторный контроль качества, бренд из США с 30-летней историей
+
+ Форма выпуска: 60 вегетарианских капсул (на 1 месяц при приёме 2 капсул в день).
+
+ Растительный состав без желатина: капсулы вегетарианские.
+
+ Способ применения: взрослым по 1 капсуле 2 раза в день во время еды (утром и вечером). Не превышать рекомендуемую дозу. При беременности, кормлении грудью, приёме лекарств или перед операцией — только после консультации врача. Перед применением рекомендуется консультация специалиста.
+
+ Хранить в сухом прохладном месте.</description></offer>
 </offers></shop></yml_catalog>
