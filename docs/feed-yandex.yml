@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T17:47"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-21T18:21"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5497,6 +5497,22 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Растительный состав без желатина: капсулы вегетарианские.
 
  Способ применения: взрослым по 1 капсуле 2 раза в день во время еды (утром и вечером). Не превышать рекомендуемую дозу. При беременности, кормлении грудью, приёме лекарств или перед операцией — только после консультации врача. Перед применением рекомендуется консультация специалиста.
+
+ Хранить в сухом прохладном месте.</description></offer>
+<offer id="MS82210" available="true"><url>https://muslimshop.kz/p/prod-now-ginkgo-biloba-120-eleuthero-50.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-now-ginkgo-biloba-120-eleuthero-50-8f7461ea246b.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>NOW Foods Гинкго Билоба 120 мг с элеутерококком — двойная сила для памяти (50 вегетарианских капсул)</name><vendor>NOW Foods (США)</vendor><description>NOW Foods Ginkgo Biloba Double Strength — экстракт гинкго билоба 120 мг с органическим корнем элеутерококка 250 мг в одной капсуле.
+
+ Основное действие и преимущества:
+• Поддержка здоровья мозга, памяти и концентрации
+• Двойная сила: 120 мг гинкго (в 2 раза больше, чем в обычной версии 60 мг)
+• Стандартизированный экстракт листьев 50:1 — не менее 24% флавоногликозидов и 6% терпеновых лактонов
+• Органический элеутерококк 250 мг — природный адаптоген для бодрости
+• Без дрожжей, пшеницы, глютена, сои, кукурузы, молока и яиц; Non-GMO Project Verified
+
+ Форма выпуска: 50 вегетарианских капсул (на 50 дней).
+
+ Сертификат Халал, подходит веганам, кошер. Произведено в США по стандарту GMP.
+
+ Способ применения: взрослым по 1 капсуле в день, желательно во время еды. Не для беременных и кормящих. При приёме лекарств (особенно влияющих на свёртываемость крови, антидепрессантов, противосудорожных), болезнях печени, нарушениях свёртываемости или перед операцией — только после консультации врача. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
 </offers></shop></yml_catalog>
