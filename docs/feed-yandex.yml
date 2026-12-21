@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T18:56"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-21T18:57"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5530,6 +5530,23 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Сертификат Халал (все продукты Nutraxin), производство по стандарту GMP. Без сахара, соли, крахмала, дрожжей, глютена, сои, кукурузы и молочных продуктов, без красителей, консервантов и подсластителей.
 
  Способ применения: взрослым по 2 таблетки в день, запивая большим количеством воды. Не превышать рекомендуемую дозу. При беременности, кормлении грудью и приёме лекарств — после консультации врача. Перед применением рекомендуется консультация специалиста.
+
+ Хранить в сухом прохладном месте.</description></offer>
+<offer id="MS95572" available="true"><url>https://muslimshop.kz/p/prod-drs-secret-bio-herbs-coffee-6.html</url><price>1</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-drs-secret-bio-herbs-coffee-6-1530c4433582.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>DR's Secret Bio Herbs Coffee — травяной кофе для мужчин (6 саше по 15 г)</name><vendor>DR's Secret (Малайзия)</vendor><description>DR's Secret Bio Herbs Coffee «Human's Need · Forever Young» — растворимый кофе с традиционными травами, Малайзия.
+
+ Основное действие и преимущества:
+• Заряд энергии и бодрости на весь день
+• Поддержка выносливости и жизненного тонуса у мужчин
+• Мягкий насыщенный вкус кофе со сливками
+• Удобные порционные саше — можно пить горячим или со льдом
+
+ Состав: кофе, растительные сливки, сахар, корень горца многоцветкового (Radix Polygoni Multiflori), корень ворсянки гималайской, корень куркумы, циномориум.
+
+ Форма выпуска: 6 саше по 15 г (90 г).
+
+ Оригинальная продукция производителя DR's Secret (Малайзия).
+
+ Способ применения: 1 саше высыпать в чашку, залить 120 мл горячей воды, размешать. Не более 1 саше в 2 дня. Не рекомендуется детям, беременным, при повышенном давлении и болезнях сердца. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
 </offers></shop></yml_catalog>
