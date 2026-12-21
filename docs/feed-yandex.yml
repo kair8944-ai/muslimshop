@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T18:57"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-21T18:59"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5549,7 +5549,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: 1 саше высыпать в чашку, залить 120 мл горячей воды, размешать. Не более 1 саше в 2 дня. Не рекомендуется детям, беременным, при повышенном давлении и болезнях сердца. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="MS17726" available="true"><url>https://muslimshop.kz/p/prod-keto-gold-coffee-box-30.html</url><price>1</price><currencyId>KZT</currencyId><categoryId>cat-diet</categoryId><picture>https://muslimshop.kz/img/prod-keto-gold-coffee-box-30-303ff49adaf1.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Keto Gold Coffee — кето-кофе для контроля веса, 300 г (30 саше по 10 г)</name><vendor>Keto Gold Coffee</vendor><description>Keto Gold Coffee — кофейный напиток для тех, кто следит за весом и питанием. Удобная коробка с порционными саше.
+<offer id="MS17726" available="true"><url>https://muslimshop.kz/p/prod-keto-gold-coffee-box-30.html</url><price>8000</price><currencyId>KZT</currencyId><categoryId>cat-diet</categoryId><picture>https://muslimshop.kz/img/prod-keto-gold-coffee-box-30-303ff49adaf1.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Keto Gold Coffee — кето-кофе для контроля веса, 300 г (30 саше по 10 г)</name><vendor>Keto Gold Coffee</vendor><description>Keto Gold Coffee — кофейный напиток для тех, кто следит за весом и питанием. Удобная коробка с порционными саше.
 
  Основное действие и преимущества:
 • Без добавленного сахара — хорошая замена сладкому кофе
