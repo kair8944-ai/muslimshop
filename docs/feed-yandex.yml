@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T12:55"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-21T12:56"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -1408,7 +1408,7 @@ Youtheory Collagen — пищевая добавка с гидролизован
 
  Не является лекарственным средством. Перед применением проконсультируйтесь с врачом. Противопоказано при индивидуальной непереносимости компонентов, детям до 18 лет; с осторожностью — при болезнях сердца, гипертонии, диабете. Не сочетайте с другими средствами для потенции и с препаратами-нитратами.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS421" available="true"><url>https://muslimshop.kz/p/prod-1789727935263.html</url><price>8000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789727935263-1462c4439f0d.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>NOW Foods L-Arginine 500 mg — Незаменимая аминокислота (100 вегетарианских капсул)</name><vendor>NOW Foods</vendor><description>NOW Foods L-Arginine 500 мг — аминокислота L-аргинин в свободной форме для поддержки кровообращения и активного образа жизни.
+<offer id="MS421" available="true"><url>https://muslimshop.kz/p/prod-1789727935263.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789727935263-1462c4439f0d.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>NOW Foods L-Arginine 500 mg — Незаменимая аминокислота (100 вегетарианских капсул)</name><vendor>NOW Foods</vendor><description>NOW Foods L-Arginine 500 мг — аминокислота L-аргинин в свободной форме для поддержки кровообращения и активного образа жизни.
 
  Чем хорош:
 • L-аргинин — предшественник оксида азота (NO), который помогает сосудам расслабляться
