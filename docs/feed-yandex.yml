@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T18:59"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-21T20:38"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5515,7 +5515,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: взрослым по 1 капсуле в день, желательно во время еды. Не для беременных и кормящих. При приёме лекарств (особенно влияющих на свёртываемость крови, антидепрессантов, противосудорожных), болезнях печени, нарушениях свёртываемости или перед операцией — только после консультации врача. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="MS12113" available="true"><url>https://muslimshop.kz/p/prod-nutraxin-womens-multivitamin-60.html</url><price>1</price><currencyId>KZT</currencyId><categoryId>cat-women</categoryId><picture>https://muslimshop.kz/img/prod-nutraxin-womens-multivitamin-60-4c250370a18e.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Nutraxin Women's Multi Vitamin Complex — мультивитамины для женщин (60 таблеток)</name><vendor>Nutraxin Vitals (Турция)</vendor><description>Nutraxin Women's Multi Vitamin Complex — комплекс витаминов, минералов и растительных экстрактов, созданный специально для женщин (Турция).
+<offer id="MS12113" available="true"><url>https://muslimshop.kz/p/prod-nutraxin-womens-multivitamin-60.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-women</categoryId><picture>https://muslimshop.kz/img/prod-nutraxin-womens-multivitamin-60-4c250370a18e.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Nutraxin Women's Multi Vitamin Complex — мультивитамины для женщин (60 таблеток)</name><vendor>Nutraxin Vitals (Турция)</vendor><description>Nutraxin Women's Multi Vitamin Complex — комплекс витаминов, минералов и растительных экстрактов, созданный специально для женщин (Турция).
 
  Основное действие и преимущества:
 • 14 витаминов: A, C, D3, E, полный комплекс группы B (B12 в форме метилкобаламина), холин и инозитол
