@@ -2060,10 +2060,7 @@ function viewHome(){
     <div class="cats">${main.concat(rest).map(tile).join('')}</div>
   </section>
   ${(pop.length||neu.length||fea.length)?sec(t('popular'),pop,1)+sec(t('news'),neu,1)+sec(t('featured'),fea,1):sec(t('all_items'),vis.slice(0,12),1,'#/catalog')}
-  ${catRails}
-  ${bundlesBlock()}
   <section><a class="btn block" href="#/catalog">${t('all_items')} (${vis.length})</a></section>
-  ${shopBlock()}
   <section id="about"><h2>${t('about')}</h2><div class="about">${t('about_txt')}</div></section>
   <section id="contacts"><h2>${t('contacts')}</h2>${contactBox()}</section>`;
 }
