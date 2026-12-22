@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-22T13:08"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-22T13:11"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5584,7 +5584,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: взрослым по 3 капсулы в день во время еды, курс — 1 месяц. Противопоказания: индивидуальная непереносимость, беременность, кормление грудью. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте при температуре от +3 до +24 °C.</description></offer>
-<offer id="MS37359" available="true"><url>https://muslimshop.kz/p/prod-maral-konfety-zhenshen-10.html</url><price>1</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-maral-konfety-zhenshen-10-079ccd649b10.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Марал-конфеты с женьшенем Shen Rong San Shen Bao, 10 шт по 6 г</name><vendor>Shen Rong San Shen Bao (Китай, Тибет)</vendor><description>Марал-конфеты с женьшенем (Shen Rong San Shen Bao) — тонизирующие конфеты по восточному рецепту для мужчин.
+<offer id="MS37359" available="true"><url>https://muslimshop.kz/p/prod-maral-konfety-zhenshen-10.html</url><price>7000</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-maral-konfety-zhenshen-10-079ccd649b10.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Марал-конфеты с женьшенем Shen Rong San Shen Bao, 10 шт по 6 г</name><vendor>Shen Rong San Shen Bao (Китай, Тибет)</vendor><description>Марал-конфеты с женьшенем (Shen Rong San Shen Bao) — тонизирующие конфеты по восточному рецепту для мужчин.
 
  Основное действие и преимущества:
 • Поддержка энергии, бодрости и мужского тонуса
