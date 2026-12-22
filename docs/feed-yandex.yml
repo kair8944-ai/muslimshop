@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-22T13:42"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-22T13:52"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5532,25 +5532,32 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: взрослым по 2 таблетки в день, запивая большим количеством воды. Не превышать рекомендуемую дозу. При беременности, кормлении грудью и приёме лекарств — после консультации врача. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
-<offer id="MS95572" available="true"><url>https://muslimshop.kz/p/prod-drs-secret-bio-herbs-coffee-6.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-drs-secret-bio-herbs-coffee-6-1530c4433582.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>DR's Secret Bio Herbs Coffee — травяной кофе для мужчин (6 саше по 15 г)</name><vendor>DR's Secret (Малайзия)</vendor><description>DR's Secret Bio Herbs Coffee «Human's Need · Forever Young» — растворимый кофе с традиционными травами, Малайзия.
+<offer id="MS95572" available="true"><url>https://muslimshop.kz/p/prod-drs-secret-bio-herbs-coffee-6.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-drs-secret-bio-herbs-coffee-6-1530c4433582.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Кофе для мужчин DR's Secret Bio Herbs Coffee «Forever Young», Малайзия, 6 саше по 15 г</name><vendor>DR's Secret (PRO'f Secret), Малайзия</vendor><description>DR's Secret Bio Herbs Coffee «Human's Need · Forever Young» — растворимый кофе 3-в-1 с экстрактами восточных трав для мужчин. Производство: Малайзия (DR's Secret Worldwide Manufacturing, сейчас бренд PRO'f Secret).
 
  Основное действие и преимущества:
-• Заряд энергии и бодрости на весь день
-• Поддержка выносливости и жизненного тонуса у мужчин
-• Мягкий насыщенный вкус кофе со сливками
-• Удобные порционные саше — можно пить горячим или со льдом
+• Заряд энергии и бодрости — помогает при усталости и больших нагрузках
+• Традиционно используется для поддержки мужской силы, выносливости и жизненного тонуса
+• Поддержка общего укрепления организма и иммунитета
+• Приятный вкус мягкого кофе со сливками — пьётся как обычный кофе
+• Удобные порционные саше: дома, на работе, в дороге
 
- Состав: кофе, растительные сливки, сахар, корень горца многоцветкового (Radix Polygoni Multiflori), корень ворсянки гималайской, корень куркумы, циномориум.
+ Состав: кофе, растительные (немолочные) сливки, сахар, корень горца многоцветкового (Radix Polygoni Multiflori Preparata), корень ворсянки гималайской, корень куркумы, циномориум джунгарский (Cynomorium songaricum).
 
- Форма выпуска: 6 саше по 15 г (90 г).
+ Чем полезны травы в составе:
+• Горец многоцветковый (хэ шоу у) — в восточной традиции средство «долголетия» и бодрости
+• Ворсянка гималайская — традиционно применяется для укрепления костей, поясницы и мужского здоровья
+• Куркума — природный антиоксидант, поддерживает кровообращение
+• Циномориум — тонизирующее растение, в восточной традиции используется для мужской силы и выносливости
+
+ Форма выпуска: коробка, 6 саше по 15 г (90 г).
 
  Коробка (6 саше) — 9 000 ₸. Можно купить поштучно: 1 саше — 1 500 ₸.
 
- Оригинальная продукция производителя DR's Secret (Малайзия).
+ Способ применения: высыпать 1 саше в чашку, залить 120 мл горячей воды, размешать. Можно пить горячим или со льдом. Рекомендуется 1 саше на 2 дня (не чаще 1 саше в 48 часов). Только для взрослых мужчин от 18 лет.
 
- Способ применения: 1 саше высыпать в чашку, залить 120 мл горячей воды, размешать. Не более 1 саше в 2 дня. Не рекомендуется детям, беременным, при повышенном давлении и болезнях сердца. Перед применением рекомендуется консультация специалиста.
+ Противопоказания и предупреждения: не принимать при болезнях сердца, повышенном или пониженном давлении, после инфаркта или инсульта. Нельзя совмещать с нитратами (нитроглицерин и др.), лекарствами от давления и другими средствами для потенции. Не для детей, беременных и кормящих. Содержит кофеин и сахар. При сердцебиении, головной боли или головокружении прекратить приём. Перед применением рекомендуется консультация специалиста.
 
- Хранить в сухом прохладном месте.</description></offer>
+ Хранить в сухом прохладном месте, вдали от солнечных лучей. Срок годности — 24 месяца.</description></offer>
 <offer id="MS17726" available="true"><url>https://muslimshop.kz/p/prod-keto-gold-coffee-box-30.html</url><price>8000</price><currencyId>KZT</currencyId><categoryId>cat-diet</categoryId><picture>https://muslimshop.kz/img/prod-keto-gold-coffee-box-30-303ff49adaf1.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Keto Gold Coffee — кето-кофе для контроля веса, 300 г (30 саше по 10 г)</name><vendor>Keto Gold Coffee</vendor><description>Keto Gold Coffee — кофейный напиток для тех, кто следит за весом и питанием. Удобная коробка с порционными саше.
 
  Основное действие и преимущества:
