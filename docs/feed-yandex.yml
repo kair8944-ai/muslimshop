@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-23T01:16"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-23T01:17"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -769,26 +769,6 @@
 • не принимать повторно в течение 24 часов
 
  Не является лекарственным средством. Перед применением проконсультируйтесь с врачом. Противопоказано при индивидуальной непереносимости компонентов, детям до 18 лет и женщинам; с осторожностью — при болезнях сердца, гипертонии, диабете. Не сочетать с нитратами, алкоголем и другими средствами для потенции.
- Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS98770" available="true"><url>https://muslimshop.kz/p/prod-1789480925676.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789480925676-51fb380de3d3.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>ChildLife Essentials, Vitamin D3, Natural Berry Flavor, 500 IU, 30 ml</name><vendor>ChildLife Essentials</vendor><description>ChildLife Essentials Vitamin D3 — жидкий витамин D3 для малышей и детей с натуральным ягодным вкусом. Разработан педиатром специально для детей, легко дозируется и нравится даже привередам.
-
- Чем хорош:
-• 500 МЕ (12,5 мкг) витамина D3 в порции
-• Поддерживает формирование крепких костей и зубов и здоровую работу иммунной системы
-• Можно давать с рождения (по рекомендации врача)
-• Без глютена, алкоголя и казеина, Kosher Parve
-• Натуральный ягодный вкус, можно добавить в любимый напиток
-
- Состав:
-• Витамин D3 (холекальциферол)
-• Органический растительный глицерин, деионизированная вода, натуральные ягодные ароматизаторы, витамин E (антиоксидант)
-
- Как принимать:
-• Младенцам от рождения до 1 года — 6 капель в день
-• Детям от 1 года — 8 капель в день
-• Перед применением хорошо встряхнуть; давать в чистом виде или смешать с напитком
-
- Детский БАД, не является лекарственным средством. Перед применением проконсультируйтесь с педиатром. Не превышайте рекомендуемую дозу. Хранить в недоступном для детей месте.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
 <offer id="MS280" available="true"><url>https://muslimshop.kz/p/prod-1789482621778.html</url><price>8500</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789482621778-c011cc8ea757.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Nature's Bounty, Calcium Magnesium Zinc with Vitamin D3, 100 Coated Caplets</name><vendor>Nature's Bounty</vendor><description>Nature's Bounty Calcium Magnesium Zinc с витамином D3 — минеральный комплекс «всё в одном» для крепких костей и зубов. Кальций, магний и цинк дополнены витамином D3, который помогает усвоению кальция.
 
