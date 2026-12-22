@@ -2313,7 +2313,7 @@ function viewProduct(slug){
     <div>${imgBox(p)}${(p.images||[]).length>1?`<div class="thumbs">${p.images.map((x,i)=>`<button type="button" class="${i===0?'on':''}" data-act="gal" data-id="${i}" aria-label="${i+1}"><img src="${esc(x)}" alt=""></button>`).join('')}</div>`:''}</div>
     <div style="display:grid;gap:14px">
       <h1>${esc(L(p.name))}</h1>
-      ${(()=>{try{return (isAdmin()||localStorage.getItem('ms_owner')||localStorage.getItem('ms_gh')||localStorage.getItem('ms_fa'))?`<div><button type="button" class="btn sm gold" data-act="pedit" data-id="${esc(p.id)}">✏️ Редактировать</button></div>`:''}catch(e){return ''}})()}
+      ${(()=>{try{return (isAdmin()||localStorage.getItem('ms_owner')||localStorage.getItem('ms_gh')||localStorage.getItem('ms_fa'))?`<div><button type="button" class="btn sm gold" data-act="padm" data-id="${esc(p.id)}">⚙️ В админку</button></div>`:''}catch(e){return ''}})()}
       ${priceHtml(p)}${stockHtml(p)}
       ${p.status==='out'?ntRestockBox(p):''}
       ${p.status==='hidden'?`<div class="note">Товар скрыт: его видите только вы как владелец.</div>`:''}
@@ -3096,6 +3096,7 @@ document.addEventListener('click',e=>{
     case 'pbuy':addToCart(id,pq);location.hash='#/cart';break;
     case 'ask':{const p=prodById(id);if(!p)break;const nm=(lang==='kk'&&p.name.kk)?p.name.kk:p.name.ru;const txt=(lang==='kk'?'Сәлеметсіз бе! Мына тауар қызықтырады:\n':'Здравствуйте! Интересует товар:\n')+nm+'\n'+prodUrl(p)+(lang==='kk'?'\nКеңес бере аласыз ба?':'\nПодскажите, пожалуйста.');try{ymGoal('ask_whatsapp')}catch(e){}window.open('https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');break}
     case 'wa1':{const p=prodById(id);if(!p)break;const q=pq||1;const txt='Здравствуйте! Хочу заказать:\n'+p.name.ru+' — '+q+' шт. × '+money(p.price)+' = '+money(p.price*q)+'\n'+prodUrl(p);try{ymGoal('order_whatsapp_1click')}catch(e){}try{statEv('o')}catch(e){}try{ntOne(p,q)}catch(e){}window.open('https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');break}
+    case 'padm':{ADM_LIST_Y=0;editing=null;catEditing=null;adminView='products';adminCat='';{const pp=DB.products.find(x=>x.id===id);adminQ=pp?(String(pp.sku||'').trim()||L(pp.name)||''):''}if(location.hash!=='#/admin')location.hash='#/admin';else render();setTimeout(()=>window.scrollTo(0,0),60);break}
     case 'pedit':{ADM_LIST_Y=0;adminView='products';toast('Открываю редактор…');getFull(id).then(p=>{editing=JSON.parse(JSON.stringify(p));EDIT_DIRTY=false;if(location.hash!=='#/admin')location.hash='#/admin';else render();setTimeout(()=>window.scrollTo(0,0),60)}).catch(err=>toast('Ошибка: '+(err&&err.message||err)));break}
     case 'share':shareProduct(prodById(id));break;
     case 'copy':copyText(prodUrl(prodById(id)));break;
