@@ -1040,6 +1040,13 @@ html[data-theme="dark"] .pvbar{background:rgba(25,23,21,.88);border-bottom-color
 .pvlang{margin-right:4px}
 .pvbar .pvt{margin-right:8px}
 @media(max-width:360px){.pvbar .pvt{display:none}.pvlang{margin-left:auto}}
+/* 2026-12-22: категории всегда открыты, плитки маленькие и аккуратные */
+body #cats .cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:640px){body #cats .cats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+body #cats .cat{min-height:54px;padding:8px 10px;border-radius:12px;justify-content:center;gap:2px;box-shadow:none}
+body #cats .cat::after{display:none}
+body #cats .cat span{font-size:14px;line-height:1.2;font-weight:700}
+body #cats .cat small{font-size:11.5px;line-height:1.2}
 </style>
 </head>
 <body>
@@ -1047,7 +1054,6 @@ html[data-theme="dark"] .pvbar{background:rgba(25,23,21,.88);border-bottom-color
 <script>try{var _sp=document.getElementById('splash');if(sessionStorage.getItem('sp')||/^#\/admin/.test(location.hash)){_sp.remove()}else{sessionStorage.setItem('sp','1');setTimeout(function(){_sp.remove()},800)}}catch(e){try{document.getElementById('splash').remove()}catch(e2){}}</script>
 <header>
   <div class="wrap hbar">
-    <button class="hbtn" data-act="menu" aria-label="Меню" id="menubtn">☰ <span class="m-t" style="margin-left:6px"></span></button>
     <a class="logo" href="#/">MUSLIM SHOP<small>АТЫРАУ • РЫНОК ДИНА • БУТИК 24</small></a>
     <div class="langsw" role="group" aria-label="Язык">
       <button data-act="lang" data-id="ru">RU</button><button data-act="lang" data-id="kk">KZ</button>
@@ -2048,15 +2054,10 @@ function viewHome(){
   const inF=a=>a.slice().sort((x,y)=>(x.status==='in'?0:1)-(y.status==='in'?0:1));
   const catRails=main.slice(0,8).map(c=>sec(esc(L(c.name)),inF(vis.filter(p=>p.cat===c.id)).slice(0,10),1,`#/catalog?cat=${esc(c.id)}`)).join('');
   const tile=c=>`<a class="cat" href="#/catalog?cat=${esc(c.id)}"><span>${esc(L(c.name))}</span><small>${t('itemsn')} ${vis.filter(p=>p.cat===c.id).length}</small></a>`;
-  return `${homeFind()}<div class="hero hero2"><div class="htxt"><div class="kick">${t('hero_kick')}</div><div class="hl">${t('hero_hl')}</div><h1 class="hsub">${t('hero_h')}</h1><p>${t('hero_sub2')}</p><div class="hacts"><a class="btn gold" href="#/catalog">${t('catalog')}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}">${t('btn_wa')}</a></div><a class="btn call block" href="tel:+77781754241">${PH}<span class="cl"><b>${t('call')}</b><small>${CONTACT.phone}</small></span></a>${searchBox()}
-    <div class="trust">${t('trust').map((x,i)=>`<div><b>${esc(x[0])}${i===0?LOCK:''}</b>${esc(x[1])}</div>`).join('')}</div></div></div>
+  return `${homeFind()}<div class="hero hero2"><div class="htxt"><div class="kick">${t('hero_kick')}</div><div class="hl">${t('hero_hl')}</div><h1 class="hsub">${t('hero_h')}</h1><p>${t('hero_sub2')}</p><div class="hacts"><a class="btn gold" href="#/catalog">${t('catalog')}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}">${t('btn_wa')}</a></div><a class="btn call block" href="tel:+77781754241">${PH}<span class="cl"><b>${t('call')}</b><small>${CONTACT.phone}</small></span></a>${searchBox()}</div></div>
   ${banner()}
-  ${needsBlock()}
-  ${qzBlock()}
   <section id="cats" style="padding-top:28px"><h2>${t('cats')}</h2>
-    <div class="cats">${main.map(tile).join('')}</div>
-    ${rest.length?`<div class="cats cats-extra" id="catsx">${rest.map(tile).join('')}</div>
-    <button class="btn block line" style="margin-top:12px" data-act="allcats" id="allcatsbtn">${t('allcats')}</button>`:''}
+    <div class="cats">${main.concat(rest).map(tile).join('')}</div>
   </section>
   ${(pop.length||neu.length||fea.length)?sec(t('popular'),pop,1)+sec(t('news'),neu,1)+sec(t('featured'),fea,1):sec(t('all_items'),vis.slice(0,12),1,'#/catalog')}
   ${catRails}
@@ -2351,13 +2352,15 @@ function viewCart(){
       <div class="li-r"><b>${money(p.price*q)}</b><button class="btn sm line" data-act="del" data-id="${esc(p.id)}">${t('remove')}</button></div>
     </div></div>`).join('')}
   <div class="total"><span>${t('total')}</span><b>${money(total)}</b></div>
+  ${lang==='kk'?`<div class="dlv" style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:16px;line-height:1.5"><b>🚚 Жеткізу және төлем</b><br>🏪 Өзіңіз алып кету: Атырау, Дина базары, Бутик №24<br>🛵 Атырау бойынша курьер: 800–1 500 ₸ (уақытқа байланысты)<br>🚕 Жақын қалалар мен ауылдарға: такси арқылы<br>📦 Қазақстан бойынша: Қазпошта арқылы<br>💳 Төлем: бутикте — QR арқылы; жеткізуде — Kaspi қашықтан; сондай-ақ Halyk Bank арқылы<br><small style="opacity:.75">Жеткізу құнын тапсырысты растағанда айтамыз.</small></div>`:`<div class="dlv" style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:16px;line-height:1.5"><b>🚚 Доставка и оплата</b><br>🏪 Самовывоз: Атырау, Рынок Дина, Бутик №24<br>🛵 Курьер по Атырау: 800–1 500 ₸ (зависит от времени)<br>🚕 Ближайшие города и посёлки: отправляем на такси<br>📦 По Казахстану: Казпочтой<br>💳 Оплата: в бутике — по QR; при доставке — Kaspi удалённо; также можно через Halyk Bank<br><small style="opacity:.75">Стоимость доставки скажем при подтверждении заказа.</small></div>`}
   <h2>${t('checkout')}</h2>
   <form class="form" data-form="order">
     <div><label for="o-name">${t('name')}</label><input id="o-name" name="name" autocomplete="name" required></div>
     <div><label for="o-tel">${t('tel')}</label><input id="o-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></div>
     <div><label for="o-c">${t('comment')}</label><textarea id="o-c" name="c"></textarea></div>
     <button class="btn gold block" type="submit">${t('send_wa')}</button>
-    <div class="note">${t('checkout_note')}</div>
+    <div class="cbbtns" style="display:flex;gap:10px;margin-top:10px"><button type="button" class="btn line" style="flex:1 1 0;padding:0 8px" data-act="cb" data-id="call">${lang==='kk'?'📞 Маған қоңырау шалыңыз':'📞 Перезвоните мне'}</button><button type="button" class="btn line" style="flex:1 1 0;padding:0 8px" data-act="cb" data-id="write">${lang==='kk'?'💬 Маған жазыңыз':'💬 Напишите мне'}</button></div>
+    <div class="note">${t('checkout_note')}${lang==='kk'?' Немесе аты мен нөміріңізді қалдырыңыз — өзіміз хабарласамыз.':' Или оставьте имя и номер — мы сами свяжемся с вами.'}</div>
   </form>
   <a class="btn call block" style="margin-top:14px" href="tel:+77781754241">${PH}<span class="cl"><b>${t('call')}</b><small>${CONTACT.phone}</small></span></a>`;
 }
@@ -3024,7 +3027,7 @@ function renderInner(){
 function renderChrome(){
   document.documentElement.lang=lang==='kk'?'kk':'ru';
   document.querySelectorAll('.langsw button').forEach(b=>b.classList.toggle('on',b.dataset.id===lang));
-  $('.m-t').textContent=t('menu');
+  {const mt=$('.m-t');if(mt)mt.textContent=t('menu');}
   $('#drawernav').innerHTML=`<div class="dh">${t('menu_nav')}</div>
     <a href="#/" data-act="closemenu">${t('home')}</a><a href="#/catalog" data-act="closemenu">${t('catalog')}</a><a href="#/cart" data-act="closemenu">${t('cart')}</a><a href="#/favorites" data-act="closemenu">♡ ${t('fav')}</a>
     ${(()=>{try{return (localStorage.getItem('ms_owner')||localStorage.getItem('ms_gh')||localStorage.getItem('ms_fa'))?'<a href="#/admin" data-act="closemenu">⚙️ Админка</a>':''}catch(e){return ''}})()}
@@ -3098,6 +3101,16 @@ document.addEventListener('click',e=>{
     case 'wa1':{const p=prodById(id);if(!p)break;const q=pq||1;const txt='Здравствуйте! Хочу заказать:\n'+p.name.ru+' — '+q+' шт. × '+money(p.price)+' = '+money(p.price*q)+'\n'+prodUrl(p);try{ymGoal('order_whatsapp_1click')}catch(e){}try{statEv('o')}catch(e){}try{ntOne(p,q)}catch(e){}window.open('https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');break}
     case 'padm':{ADM_LIST_Y=0;editing=null;catEditing=null;adminView='products';adminCat='';{const pp=DB.products.find(x=>x.id===id);adminQ=pp?(String(pp.sku||'').trim()||L(pp.name)||''):''}if(location.hash!=='#/admin')location.hash='#/admin';else render();setTimeout(()=>window.scrollTo(0,0),60);break}
     case 'pedit':{ADM_LIST_Y=0;adminView='products';toast('Открываю редактор…');getFull(id).then(p=>{editing=JSON.parse(JSON.stringify(p));EDIT_DIRTY=false;if(location.hash!=='#/admin')location.hash='#/admin';else render();setTimeout(()=>window.scrollTo(0,0),60)}).catch(err=>toast('Ошибка: '+(err&&err.message||err)));break}
+    case 'cb':{/* заявка «Перезвоните мне» / «Напишите мне» из корзины: уходит владельцу в Telegram */
+      const f=b.closest('form');if(!f)break;const fd=new FormData(f);
+      const name=String(fd.get('name')||'').trim(),tel=String(fd.get('tel')||'').trim(),com=String(fd.get('c')||'').trim();
+      if(!name||!tel){if(f.reportValidity)f.reportValidity();toast(t('fill'));break}
+      const lines=cartLines(),total=lines.reduce((s,l)=>s+l.p.price*l.q,0),call=id==='call';
+      try{ntOrdered();ntSend((call?'📞 ПЕРЕЗВОНИТЕ КЛИЕНТУ':'💬 НАПИШИТЕ КЛИЕНТУ')+' (заявка из корзины)\n\n'+lines.map((l,i)=>(i+1)+'. '+cleanName(l.p.name.ru)+' — '+l.q+' шт. × '+money(l.p.price)).join('\n')+'\n\nИтого: '+money(total)+'\nИмя: '+name+'\nТелефон: '+tel+(com?'\nКомментарий: '+com:'')+'\nВремя: '+ntTime())}catch(e){}
+      try{ymGoal(call?'callback_call':'callback_write')}catch(e){}try{statEv('o')}catch(e){}
+      const box=f.querySelector('.cbbtns');const msg=lang==='kk'?(call?'Рақмет! Жақын арада сізге қоңырау шаламыз.':'Рақмет! Жақын арада сізге жазамыз.'):(call?'Спасибо! Мы скоро вам перезвоним.':'Спасибо! Мы скоро вам напишем.');
+      if(box)box.outerHTML='<div class="cbbtns" style="margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-weight:700">✅ '+msg+'</div>';
+      toast(msg);break}
     case 'share':shareProduct(prodById(id));break;
     case 'copy':copyText(prodUrl(prodById(id)));break;
     case 'inc':{const i=cart.find(x=>x.id===id);if(i){i.q=Math.min(99,i.q+1);saveCart();render()}break}
