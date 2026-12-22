@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-23T00:25"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-23T00:47"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -4536,7 +4536,7 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
 Способ применения: вспеньте мыло влажными руками, нанесите на кожу лица или тела лёгкими массажными движениями, смойте тёплой водой. Избегайте попадания в глаза.
 
 Хранить в сухом месте, на мыльнице с решёткой.</description></offer>
-<offer id="MS98800" available="true"><url>https://muslimshop.kz/p/prod-1793274606931.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>natural</categoryId><picture>https://muslimshop.kz/img/prod-1793274606931-6ce1ecd11231.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Шампунь Vatika Naturals с марокканским арганом, против ломкости волос</name><vendor>Dabur Vatika Naturals</vendor><description>Шампунь Vatika Naturals «Марокканский арган» против ломкости волос — для сухих и непослушных волос.
+<offer id="MS98800" available="true"><url>https://muslimshop.kz/p/prod-1793274606931.html</url><price>2500</price><currencyId>KZT</currencyId><categoryId>cat-misc</categoryId><picture>https://muslimshop.kz/img/prod-1793274606931-6ce1ecd11231.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Шампунь Vatika Naturals с марокканским арганом, против ломкости волос</name><vendor>Dabur Vatika Naturals</vendor><description>Шампунь Vatika Naturals «Марокканский арган» против ломкости волос — для сухих и непослушных волос.
 
 Масло арганы, которое называют «жидким золотом Марокко», глубоко питает волосы, а натуральные масла Vatika укрепляют их по всей длине. Шампунь бережно очищает, уменьшает ломкость, делает волосы мягкими, гладкими и послушными.
 
