@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T20:38"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-22T12:43"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5566,4 +5566,22 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: 1 саше в день растворить в горячей воде, пить утром до завтрака или обеда. Лучший результат — вместе с правильным питанием и движением. Не рекомендуется при беременности и кормлении грудью, детям, при повышенном давлении, болезнях сердца и чувствительности к кофеину. Не является лекарственным средством. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте.</description></offer>
+<offer id="MS16756" available="true"><url>https://muslimshop.kz/p/prod-shiffa-home-omega-3-150.html</url><price>7000</price><currencyId>KZT</currencyId><categoryId>cat-health</categoryId><picture>https://muslimshop.kz/img/prod-shiffa-home-omega-3-150-3123bc837a43.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Рыбий жир Омега-3 Shiffa Home (Aksu Vital), 500 мг, 150 капсул</name><vendor>Shiffa Home (Aksu Vital, Турция)</vendor><description>Омега-3 Shiffa Home (Aksu Vital) — рыбий жир в мягких капсулах по 500 мг, Турция.
+
+ Основное действие и преимущества:
+• Поддержка сердца и сосудов
+• Омега-3 (ЭПК и ДГК) для памяти и концентрации
+• Красота кожи, волос и ногтей
+• Поддержка суставов и иммунитета
+• Рыбий жир высокой очистки, без выраженного вкуса и запаха
+
+ Состав (в 4 капсулах): рыбий жир 2000 мг, омега-3 700 мг, в том числе ЭПК 360 мг и ДГК 240 мг. Оболочка — желатиновая капсула.
+
+ Форма выпуска: 150 капсул по 500 мг.
+
+ Производство Турции, на банке знак Halal. Зарегистрировано в ЕАЭС (СГР AM.01.04.01.003.R.000014.02.23).
+
+ Способ применения: взрослым по 3 капсулы в день во время еды, курс — 1 месяц. Противопоказания: индивидуальная непереносимость, беременность, кормление грудью. Перед применением рекомендуется консультация специалиста.
+
+ Хранить в сухом прохладном месте при температуре от +3 до +24 °C.</description></offer>
 </offers></shop></yml_catalog>
