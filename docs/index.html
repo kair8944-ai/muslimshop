@@ -466,6 +466,7 @@ header{background:rgba(250,248,244,.86);-webkit-backdrop-filter:blur(14px);backd
   .hero.hero2{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:560px;padding:0}
   .hero2 .himg{order:2;margin:0;height:100%;min-height:560px;aspect-ratio:auto;border-radius:0}
   .hero2 .htxt{order:1;padding:40px 48px 40px 0}
+  .hero.hero2{grid-template-columns:1fr;min-height:0} /* фото сверху убрано, вверху блок «Как нас найти» (2026-12-22) */
 }
 /* категории и потребности */
 .cat{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);min-height:92px;font-weight:600;transition:border-color .2s}
@@ -2047,9 +2048,8 @@ function viewHome(){
   const inF=a=>a.slice().sort((x,y)=>(x.status==='in'?0:1)-(y.status==='in'?0:1));
   const catRails=main.slice(0,8).map(c=>sec(esc(L(c.name)),inF(vis.filter(p=>p.cat===c.id)).slice(0,10),1,`#/catalog?cat=${esc(c.id)}`)).join('');
   const tile=c=>`<a class="cat" href="#/catalog?cat=${esc(c.id)}"><span>${esc(L(c.name))}</span><small>${t('itemsn')} ${vis.filter(p=>p.cat===c.id).length}</small></a>`;
-  return `<div class="hero hero2"><div class="himg" role="img" aria-label="MUSLIM SHOP"></div><div class="htxt"><div class="kick">${t('hero_kick')}</div><div class="hl">${t('hero_hl')}</div><h1 class="hsub">${t('hero_h')}</h1><p>${t('hero_sub2')}</p><div class="hacts"><a class="btn gold" href="#/catalog">${t('catalog')}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}">${t('btn_wa')}</a></div><a class="btn call block" href="tel:+77781754241">${PH}<span class="cl"><b>${t('call')}</b><small>${CONTACT.phone}</small></span></a>${searchBox()}
+  return `${homeFind()}<div class="hero hero2"><div class="htxt"><div class="kick">${t('hero_kick')}</div><div class="hl">${t('hero_hl')}</div><h1 class="hsub">${t('hero_h')}</h1><p>${t('hero_sub2')}</p><div class="hacts"><a class="btn gold" href="#/catalog">${t('catalog')}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}">${t('btn_wa')}</a></div><a class="btn call block" href="tel:+77781754241">${PH}<span class="cl"><b>${t('call')}</b><small>${CONTACT.phone}</small></span></a>${searchBox()}
     <div class="trust">${t('trust').map((x,i)=>`<div><b>${esc(x[0])}${i===0?LOCK:''}</b>${esc(x[1])}</div>`).join('')}</div></div></div>
-  ${homeFind()}
   ${banner()}
   ${needsBlock()}
   ${qzBlock()}
