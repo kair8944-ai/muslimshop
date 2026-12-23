@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-23T17:47"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-23T17:48"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -1040,27 +1040,6 @@
 • 1 раз в день около 11 г порошка растворить в тёплой воде
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении и приёме лекарств. Хранить в недоступном для детей месте.
- Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS403" available="true"><url>https://muslimshop.kz/p/prod-1789460300857.html</url><price>5000</price><currencyId>KZT</currencyId><categoryId>cat-hits</categoryId><picture>https://muslimshop.kz/img/prod-1789460300857-ee9df26cfcbc.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>Мэйцзяньли (ChicCare) — Шампунь против выпадения волос</name><vendor>ChicCare (Мэйцзяньли)</vendor><description>Мэйцзяньли (ChicCare) — китайский травяной шампунь для тех, кто замечает, что волос на расчёске стало больше, и хочет укрепить их уже на этапе мытья головы. Подходит мужчинам и женщинам.
-
- Чем хорош:
-• Комплекс растительных экстрактов традиционной китайской рецептуры
-• Укрепляет корни и снижает ломкость волос
-• Поддерживает рост и густоту волос
-• Бережно очищает кожу головы, освежает и уменьшает ощущение зуда
-• Волосы становятся мягкими, блестящими и объёмными
-
- Состав:
-• Экстракты дудника китайского, рехмании, кипариса, женьшеня и горца многоцветкового
-• Полный состав указан на упаковке
-
- Как применять:
-• Нанести небольшое количество на влажные волосы
-• Вспенить и помассировать кожу головы 2–3 минуты
-• Тщательно смыть тёплой водой, при необходимости повторить
-• Для заметного результата используйте регулярно, курсом
-
- Только для наружного применения. Избегать попадания в глаза; при попадании промыть водой. При индивидуальной непереносимости компонентов прекратить использование. Если волосы выпадают сильно и долго, стоит обратиться к трихологу.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
 <offer id="MS632" available="true"><url>https://muslimshop.kz/p/prod-1789481694559.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789481694559-3d0178254a0e.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>NaturesPlus, HEMA-PLEX, Iron Capsules, 60 Fast-Acting Capsules</name><vendor>NaturesPlus</vendor><description>NaturesPlus HEMA-PLEX — высокодозированное железо с витаминами и минералами-помощниками для здоровья крови. Формула мягкая для желудка.
 
