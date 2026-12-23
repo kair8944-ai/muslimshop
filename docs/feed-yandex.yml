@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-23T17:48"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-23T17:49"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -453,7 +453,7 @@
 
  БАД, не является лекарственным средством. Перед применением проконсультируйтесь с врачом, особенно при беременности, кормлении и приёме лекарств. Хранить в недоступном для детей месте. Только для взрослых. Возможна естественная вариация цвета.
  Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
-<offer id="MS770" available="true"><url>https://muslimshop.kz/p/prod-1789584226696.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-hits</categoryId><picture>https://muslimshop.kz/img/prod-1789584226696-dc62c279739e.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>NOW Foods, Magnesium Glycinate with BioPerine, 60 Veg Capsules</name><vendor>NOW Foods</vendor><description>NOW Foods Magnesium Glycinate with BioPerine — магний в мягкой хелатной форме для тех, кто хочет поддержать нервную систему, мышцы и спокойный отдых в насыщенном ритме жизни.
+<offer id="MS770" available="true"><url>https://muslimshop.kz/p/prod-1789584226696.html</url><price>9000</price><currencyId>KZT</currencyId><categoryId>cat-iherb</categoryId><picture>https://muslimshop.kz/img/prod-1789584226696-dc62c279739e.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>NOW Foods, Magnesium Glycinate with BioPerine, 60 Veg Capsules</name><vendor>NOW Foods</vendor><description>NOW Foods Magnesium Glycinate with BioPerine — магний в мягкой хелатной форме для тех, кто хочет поддержать нервную систему, мышцы и спокойный отдых в насыщенном ритме жизни.
 
  Чем хорош:
 • Магний бисглицинат (Albion™) — связан с аминокислотой глицином, хорошо усваивается
