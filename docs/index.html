@@ -5787,6 +5787,32 @@ html[data-theme="dark"] body .crumbs a{color:#E3C285}
  html body .grid.rail.big{scroll-padding-left:0;padding-right:16px}
 }
 /* ===== /PREMIUM DARK v2 ===== */
+
+/* ===== МОБИЛЬНАЯ АККУРАТНОСТЬ (2026-12-25): текст не выходит за рамки ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body h1,body h2,body h3,body .btn,body a,body p,body span,body b{overflow-wrap:break-word}
+body img,body video{max-width:100%}
+body .btn{white-space:normal;line-height:1.2;text-align:center}
+@media(max-width:560px){
+  body .hero2 .htxt{padding:22px 16px 18px !important}
+  body .hero2 .hl{font-size:clamp(30px,9vw,44px) !important;line-height:1.08}
+  body .hero2 .kick{font-size:12px !important;letter-spacing:.12em !important;line-height:1.5}
+  body .hero2 h1.hsub{font-size:17px !important}
+  body .hero2 p{font-size:15px !important}
+  body .hero2 .hacts .btn{min-height:52px;font-size:16px !important;padding:8px 10px !important}
+  body .hero2 .btn.call{padding:10px 14px !important}
+  body .shopbtns .btn,body .shopcard .btn{min-height:56px !important;height:auto !important;font-size:17px !important;padding:10px 14px !important;line-height:1.25 !important}
+  body .cats .cat{min-width:0;overflow:hidden}
+  body .cats .cat span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal;word-break:normal;font-size:13px;line-height:1.2}
+  body .cbbtns .btn{font-size:15px !important;padding:8px 6px !important}
+  body .form .btn.gold{letter-spacing:.02em !important;font-size:17px !important;padding:10px 12px !important;min-height:54px}
+  body h1{font-size:clamp(24px,7vw,32px)}
+  body h2{font-size:clamp(21px,6vw,28px)}
+}
+@media(max-width:360px){
+  body .cats .cat span{font-size:12px}
+  body .hero2 .hacts .btn{font-size:15px !important}
+}
 </style>
 
 </body>
