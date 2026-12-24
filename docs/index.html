@@ -2054,7 +2054,7 @@ function viewHome(){
   const inF=a=>a.slice().sort((x,y)=>(x.status==='in'?0:1)-(y.status==='in'?0:1));
   const catRails=main.slice(0,8).map(c=>sec(esc(L(c.name)),inF(vis.filter(p=>p.cat===c.id)).slice(0,10),1,`#/catalog?cat=${esc(c.id)}`)).join('');
   const tile=c=>`<a class="cat" href="#/catalog?cat=${esc(c.id)}"><span>${esc(L(c.name))}</span><small>${t('itemsn')} ${vis.filter(p=>p.cat===c.id).length}</small></a>`;
-  return `${homeFind()}<div class="hero hero2"><div class="htxt"><div class="kick">${t('hero_kick')}</div><div class="hl">${t('hero_hl')}</div><h1 class="hsub">${t('hero_h')}</h1><p>${t('hero_sub2')}</p><div class="hacts"><a class="btn gold" href="#/catalog">${t('catalog')}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}">${t('btn_wa')}</a></div><a class="btn call block" href="tel:+77781754241">${PH}<span class="cl"><b>${t('call')}</b><small>${CONTACT.phone}</small></span></a>${searchBox()}</div></div>
+  return `${homeFind()}<div class="hero hero2"><div class="htxt"><div class="kick">${t('hero_kick')}</div><div class="hl">${t('hero_hl')}</div><h1 class="hsub">${t('hero_h')}</h1><p>${t('hero_sub2')}</p><div class="hacts"><a class="btn gold" href="#/catalog">${t('catalog')}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}">${t('btn_wa')}</a></div><div class="fsline">🚚 ${lang==='kk'?'Атырау бойынша тегін жеткізу — 15 000 ₸-ден бастап':'Бесплатная доставка по Атырау от 15 000 ₸'}</div><a class="btn call block" href="tel:+77781754241">${PH}<span class="cl"><b>${t('call')}</b><small>${CONTACT.phone}</small></span></a>${searchBox()}</div></div>
   ${banner()}
   <section id="cats" style="padding-top:28px"><h2>${t('cats')}</h2>
     <div class="cats">${main.concat(rest).map(tile).join('')}</div>
@@ -2349,6 +2349,7 @@ function viewCart(){
       <div class="li-r"><b>${money(p.price*q)}</b><button class="btn sm line" data-act="del" data-id="${esc(p.id)}">${t('remove')}</button></div>
     </div></div>`).join('')}
   <div class="total"><span>${t('total')}</span><b>${money(total)}</b></div>
+  ${total>=15000?`<div class="fship ok">✅ ${lang==='kk'?'Атырау бойынша жеткізу тегін':'Доставка по Атырау бесплатно'}</div>`:`<div class="fship"><div>🎁 ${lang==='kk'?'Атырау бойынша тегін жеткізуге дейін':'До бесплатной доставки по Атырау осталось'} <b>${money(15000-total)}</b></div><div class="fsbar"><i style="width:${Math.round(total/150)}%"></i></div></div>`}
   ${lang==='kk'?`<div class="dlv" style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:16px;line-height:1.5"><b>🚚 Жеткізу және төлем</b><br>🏪 Өзіңіз алып кету: Атырау, Дина базары, Бутик №24<br>🛵 Атырау бойынша курьер: 800–1 500 ₸ (уақытқа байланысты)<br>🚕 Жақын қалалар мен ауылдарға: такси арқылы<br>📦 Қазақстан бойынша: Қазпошта арқылы<br>💳 Төлем: бутикте — QR арқылы; жеткізуде — Kaspi қашықтан; сондай-ақ Halyk Bank арқылы<br><small style="opacity:.75">Жеткізу құнын тапсырысты растағанда айтамыз.</small></div>`:`<div class="dlv" style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:16px;line-height:1.5"><b>🚚 Доставка и оплата</b><br>🏪 Самовывоз: Атырау, Рынок Дина, Бутик №24<br>🛵 Курьер по Атырау: 800–1 500 ₸ (зависит от времени)<br>🚕 Ближайшие города и посёлки: отправляем на такси<br>📦 По Казахстану: Казпочтой<br>💳 Оплата: в бутике — по QR; при доставке — Kaspi удалённо; также можно через Halyk Bank<br><small style="opacity:.75">Стоимость доставки скажем при подтверждении заказа.</small></div>`}
   <h2>${t('checkout')}</h2>
   <form class="form" data-form="order">
@@ -3104,7 +3105,7 @@ document.addEventListener('click',e=>{
       const name=String(fd.get('name')||'').trim(),tel=String(fd.get('tel')||'').trim(),com=String(fd.get('c')||'').trim();
       if(!name||!tel){if(f.reportValidity)f.reportValidity();toast(t('fill'));break}
       const lines=cartLines(),total=lines.reduce((s,l)=>s+l.p.price*l.q,0),call=id==='call';
-      try{ntOrdered();ntSend((call?'📞 ПЕРЕЗВОНИТЕ КЛИЕНТУ':'💬 НАПИШИТЕ КЛИЕНТУ')+' (заявка из корзины)\n\n'+lines.map((l,i)=>(i+1)+'. '+cleanName(l.p.name.ru)+' — '+l.q+' шт. × '+money(l.p.price)).join('\n')+'\n\nИтого: '+money(total)+'\nИмя: '+name+'\nТелефон: '+tel+(com?'\nКомментарий: '+com:'')+'\nВремя: '+ntTime())}catch(e){}
+      try{ntOrdered();ntSend((call?'📞 ПЕРЕЗВОНИТЕ КЛИЕНТУ':'💬 НАПИШИТЕ КЛИЕНТУ')+' (заявка из корзины)\n\n'+lines.map((l,i)=>(i+1)+'. '+cleanName(l.p.name.ru)+' — '+l.q+' шт. × '+money(l.p.price)).join('\n')+'\n\nИтого: '+money(total)+(total>=15000?'\n🚚 Доставка по Атырау: бесплатно (заказ от 15 000 ₸)':'')+'\nИмя: '+name+'\nТелефон: '+tel+(com?'\nКомментарий: '+com:'')+'\nВремя: '+ntTime())}catch(e){}
       try{ymGoal(call?'callback_call':'callback_write')}catch(e){}try{statEv('o')}catch(e){}
       const box=f.querySelector('.cbbtns');const msg=lang==='kk'?(call?'Рақмет! Жақын арада сізге қоңырау шаламыз.':'Рақмет! Жақын арада сізге жазамыз.'):(call?'Спасибо! Мы скоро вам перезвоним.':'Спасибо! Мы скоро вам напишем.');
       if(box)box.outerHTML='<div class="cbbtns" style="margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-weight:700">✅ '+msg+'</div>';
@@ -3114,7 +3115,7 @@ document.addEventListener('click',e=>{
       const name=String(fd.get('name')||'').trim(),tel=String(fd.get('tel')||'').trim(),com=String(fd.get('c')||'').trim();
       if(!name||!tel){if(f.reportValidity)f.reportValidity();toast(t('fill'));break}
       const lines=cartLines(),total=lines.reduce((s,l)=>s+l.p.price*l.q,0);
-      try{ntOrdered();ntSend('💳 ОПЛАТА KASPI — ВЫСТАВЬТЕ СЧЁТ (до 5 минут)\n\n'+lines.map((l,i)=>(i+1)+'. '+cleanName(l.p.name.ru)+' — '+l.q+' шт. × '+money(l.p.price)).join('\n')+'\n\nИтого: '+money(total)+'\nИмя: '+name+'\nНомер Kaspi: '+tel+(com?'\nКомментарий / адрес: '+com:'\nДоставка: не указана (самовывоз?)')+'\nВремя: '+ntTime(),true)}catch(e){}
+      try{ntOrdered();ntSend('💳 ОПЛАТА KASPI — ВЫСТАВЬТЕ СЧЁТ (до 5 минут)\n\n'+lines.map((l,i)=>(i+1)+'. '+cleanName(l.p.name.ru)+' — '+l.q+' шт. × '+money(l.p.price)).join('\n')+'\n\nИтого: '+money(total)+(total>=15000?'\n🚚 Доставка по Атырау: бесплатно (заказ от 15 000 ₸)':'')+'\nИмя: '+name+'\nНомер Kaspi: '+tel+(com?'\nКомментарий / адрес: '+com:'\nДоставка: не указана (самовывоз?)')+'\nВремя: '+ntTime(),true)}catch(e){}
       try{ymGoal('kaspi_pay')}catch(e){}try{statEv('o')}catch(e){}
       const box=f.querySelector('.kpay');const msg=lang==='kk'?'Рақмет! Тапсырыс қабылданды. Әдетте 5 минут ішінде '+tel+' нөміріне Kaspi-ге '+money(total)+' шот келеді. Kaspi.kz қосымшасын ашып, төлемді растаңыз.':'Спасибо! Заказ принят. Обычно в течение 5 минут на номер '+tel+' придёт счёт в Kaspi на '+money(total)+'. Откройте приложение Kaspi.kz и подтвердите оплату.';
       if(box)box.outerHTML='<div class="kpay" style="margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-weight:700;line-height:1.45">✅ '+msg+'</div>';
@@ -3261,7 +3262,7 @@ async function handleForm2(f){
     const name=String(fd.get('name')||'').trim(),tel=String(fd.get('tel')||'').trim();
     if(!name||!tel){toast(t('fill'));return}
     const lines=cartLines(),total=lines.reduce((s,l)=>s+l.p.price*l.q,0);
-    const txt='Заказ MUSLIM SHOP\n\n'+lines.map((l,i)=>(i+1)+'. '+l.p.name.ru+' — '+l.q+' шт. × '+money(l.p.price)+' = '+money(l.p.price*l.q)+'\n   '+prodUrl(l.p)).join('\n')+'\n\nИтого: '+money(total)+'\n\nИмя: '+name+'\nТелефон: '+tel+(fd.get('c')?'\nКомментарий: '+fd.get('c'):'');
+    const txt='Заказ MUSLIM SHOP\n\n'+lines.map((l,i)=>(i+1)+'. '+l.p.name.ru+' — '+l.q+' шт. × '+money(l.p.price)+' = '+money(l.p.price*l.q)+'\n   '+prodUrl(l.p)).join('\n')+'\n\nИтого: '+money(total)+(total>=15000?'\n🚚 Доставка по Атырау: бесплатно (заказ от 15 000 ₸)':'')+'\n\nИмя: '+name+'\nТелефон: '+tel+(fd.get('c')?'\nКомментарий: '+fd.get('c'):'');
     ymGoal('order_whatsapp');try{statEv('o')}catch(e){}try{ntOrder(name,tel,lines,total,String(fd.get('c')||'').trim())}catch(e){}window.open('https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');return;
   }
   if(kind==='plogin'){
@@ -5155,7 +5156,7 @@ let NT_DONE=false,NT_TOUCH=false,NT_ABSIG='';
 function ntOrdered(){NT_DONE=true;try{const m=ntMem();m.ord=1;ntMemSet(m)}catch(e){}}
 function ntOrder(name,tel,lines,total,com){
   ntOrdered();
-  ntSend('🧾 НОВЫЙ ЗАКАЗ (корзина → WhatsApp)\n\n'+lines.map((l,i)=>(i+1)+'. '+cleanName(l.p.name.ru)+' — '+l.q+' шт. × '+money(l.p.price)).join('\n')+'\n\nИтого: '+money(total)+'\nИмя: '+name+'\nТелефон: '+tel+(com?'\nКомментарий: '+com:'')+'\nВремя: '+ntTime()+'\n\nЕсли клиент не напишет в WhatsApp в течение 10 минут, перезвоните ему.');
+  ntSend('🧾 НОВЫЙ ЗАКАЗ (корзина → WhatsApp)\n\n'+lines.map((l,i)=>(i+1)+'. '+cleanName(l.p.name.ru)+' — '+l.q+' шт. × '+money(l.p.price)).join('\n')+'\n\nИтого: '+money(total)+(total>=15000?'\n🚚 Доставка по Атырау: бесплатно (заказ от 15 000 ₸)':'')+'\nИмя: '+name+'\nТелефон: '+tel+(com?'\nКомментарий: '+com:'')+'\nВремя: '+ntTime()+'\n\nЕсли клиент не напишет в WhatsApp в течение 10 минут, перезвоните ему.');
 }
 function ntOne(p,q){
   ntOrdered();
@@ -5813,6 +5814,10 @@ body .btn{white-space:normal;line-height:1.2;text-align:center}
   body .cats .cat span{font-size:12px}
   body .hero2 .hacts .btn{font-size:15px !important}
 }
+.fship{border:1px solid var(--gold,#c9a45c);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.45}
+.fship b{color:var(--gold,#c9a45c)}.fship.ok{border-color:#25D366;color:#25D366;font-weight:700}
+.fsbar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}.fsbar i{display:block;height:100%;background:linear-gradient(90deg,#b8893a,#e9c879)}
+.fsline{margin-top:12px;font-size:14px;font-weight:600;color:var(--gold,#c9a45c);text-align:center}
 </style>
 
 </body>
