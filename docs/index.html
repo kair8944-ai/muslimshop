@@ -5818,6 +5818,18 @@ body .btn{white-space:normal;line-height:1.2;text-align:center}
 .fship b{color:var(--gold,#c9a45c)}.fship.ok{border-color:#25D366;color:#25D366;font-weight:700}
 .fsbar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}.fsbar i{display:block;height:100%;background:linear-gradient(90deg,#b8893a,#e9c879)}
 .fsline{margin-top:12px;font-size:14px;font-weight:600;color:var(--gold,#c9a45c);text-align:center}
+
+/* ===== WhatsApp и нижнее меню при любом размере шрифта (2026-12-25) ===== */
+#bnav a{min-width:0;flex:1 1 0;overflow:hidden;padding:0 2px;box-sizing:border-box}
+#bnav a span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.25;text-align:center}
+#bnav a[data-r="wa"]{color:#25D366 !important}
+#bnav a[data-r="wa"] svg{stroke:#25D366}
+body:not(.noBnav) #wafab.on,body.noBnav #wafab.on{display:flex !important}
+body:not(.noBnav) #wafab{bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
+body #wafab.up{bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}
+#wafab{width:60px !important;height:60px !important;background:#25D366 !important;z-index:95 !important;box-shadow:0 6px 18px rgba(0,0,0,.35) !important}
+body .hacts .btn,body .cbbtns .btn,body .shopbtns .btn{min-width:0}
+@media(max-width:400px){#bnav a span{font-size:11px}}
 </style>
 
 </body>
