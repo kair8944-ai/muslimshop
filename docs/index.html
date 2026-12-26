@@ -34,7 +34,7 @@
 "address":{"@type":"PostalAddress","streetAddress":"пр. Султана Бейбарыса, 45а/5, ТД «Дина Байзар», Бутик №24","addressLocality":"Атырау","addressRegion":"Атырауская область","addressCountry":"KZ"},
 "openingHours":"Mo-Su 10:00-19:00",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"19:00"}],
-"sameAs":["https://instagram.com/musliim_shop06","https://www.tiktok.com/@muslim_tovary","https://t.me/muslim_shop06","https://t.me/muslimshop_kz","https://2gis.kz/atyrau/geo/70000001094546376"]}
+"sameAs":["https://instagram.com/musliim_shop06","https://www.tiktok.com/@muslim_tovary","https://t.me/muslimshop_kz","https://2gis.kz/atyrau/geo/70000001094546376"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"MUSLIM SHOP","alternateName":["Muslim Shop Атырау","muslimshop.kz"],"url":"https://muslimshop.kz/","inLanguage":["ru","kk"]}
@@ -1493,7 +1493,6 @@ const CONTACT={
   address:'пр. Султана Бейбарыса, 45а/5, Атырау, Казахстан',
   ig:'https://www.instagram.com/musliim_shop06?stkn=dnAzejJ2cm5nOXNi',
   tt:'https://www.tiktok.com/@muslim_tovary',
-  tg:'https://t.me/muslim_shop06',
   tgg:'https://t.me/muslimshop_kz',
   gis:'https://2gis.kz/atyrau/geo/70000001094546376'
 };
@@ -2103,8 +2102,7 @@ function socials(){
   return `<div class="socs">
    <a class="soc si" href="${CONTACT.tgg}" target="_blank" rel="noopener">${sico('tg')}<span><small>${lang==='kk'?'Telegram-топ · каталог':'Telegram-группа · каталог'}</small><b>@muslimshop_kz</b></span></a>
    <a class="soc si" href="${CONTACT.ig}" target="_blank" rel="noopener">${sico('ig')}<span><small>Instagram</small><b>@musliim_shop06</b></span></a>
-   <a class="soc si" href="${CONTACT.tt}" target="_blank" rel="noopener">${sico('tt')}<span><small>TikTok</small><b>@muslim_shop06</b></span></a>
-   <a class="soc si" href="${CONTACT.tg}" target="_blank" rel="noopener">${sico('tg')}<span><small>Telegram</small><b>@muslim_shop06</b></span></a>
+   <a class="soc si" href="${CONTACT.tt}" target="_blank" rel="noopener">${sico('tt')}<span><small>TikTok</small><b>@muslim_tovary</b></span></a>
    <a class="soc si" href="${CONTACT.gis}" target="_blank" rel="noopener">${sico('gis')}<span><small>2ГИС</small><b>${lang==='kk'?'Картада ашу':'Мы на карте'}</b></span></a></div>`;
 }
 function contactBox(){
@@ -2114,8 +2112,7 @@ function contactBox(){
    <div>2ГИС: <a href="${CONTACT.gis}" target="_blank" rel="noopener">${lang==='kk'?'картада ашу':'открыть на карте'}</a></div>
    <div class="cl">${sico('tg')}<span>${lang==='kk'?'Telegram-топ':'Telegram-группа'}: <a href="${CONTACT.tgg}" target="_blank" rel="noopener">@muslimshop_kz</a></span></div>
    <div class="cl">${sico('ig')}<span>Instagram: <a href="${CONTACT.ig}" target="_blank" rel="noopener">@musliim_shop06</a></span></div>
-   <div class="cl">${sico('tt')}<span>TikTok: <a href="${CONTACT.tt}" target="_blank" rel="noopener">@muslim_shop06</a></span></div>
-   <div class="cl">${sico('tg')}<span>Telegram: <a href="${CONTACT.tg}" target="_blank" rel="noopener">@muslim_shop06</a></span></div></div>`;
+   <div class="cl">${sico('tt')}<span>TikTok: <a href="${CONTACT.tt}" target="_blank" rel="noopener">@muslim_tovary</a></span></div></div>`;
 }
 
 let CQ={};
@@ -3036,7 +3033,7 @@ function renderChrome(){
   $('#foot').innerHTML=`<footer><div class="wrap fg">
     <div><h3>MUSLIM SHOP</h3><div>АТЫРАУ • РЫНОК ДИНА • БУТИК 24${LOCK}</div><div style="margin-top:6px">${esc(t('addr_txt'))}</div><div style="margin-top:6px"><a href="tel:+77781754241">${CONTACT.phone}</a></div><div style="margin-top:6px">${lang==='kk'?'Күн сайын 10:00–19:00':'Ежедневно 10:00–19:00'}</div></div>
     <div><h3>${t('menu_nav')}</h3><a href="#/">${t('home')}</a><a href="#/catalog">${t('catalog')}</a><a href="#/cart">${t('cart')}</a></div>
-    <div><h3>${t('social')}</h3><a class="fs" href="${CONTACT.tgg}" target="_blank" rel="noopener">${sico('tg')}<span>${lang==='kk'?'Telegram-топ':'Telegram-группа'} @muslimshop_kz</span></a><a class="fs" href="${CONTACT.ig}" target="_blank" rel="noopener">${sico('ig')}<span>Instagram @musliim_shop06</span></a><a class="fs" href="${CONTACT.tt}" target="_blank" rel="noopener">${sico('tt')}<span>TikTok @muslim_tovary</span></a><a class="fs" href="${CONTACT.tg}" target="_blank" rel="noopener">${sico('tg')}<span>Telegram @muslim_shop06</span></a><a class="fs" href="${CONTACT.gis}" target="_blank" rel="noopener">${sico('gis')}<span>2ГИС — ${lang==='kk'?'картада':'мы на карте'}</span></a></div>
+    <div><h3>${t('social')}</h3><a class="fs" href="${CONTACT.tgg}" target="_blank" rel="noopener">${sico('tg')}<span>${lang==='kk'?'Telegram-топ':'Telegram-группа'} @muslimshop_kz</span></a><a class="fs" href="${CONTACT.ig}" target="_blank" rel="noopener">${sico('ig')}<span>Instagram @musliim_shop06</span></a><a class="fs" href="${CONTACT.tt}" target="_blank" rel="noopener">${sico('tt')}<span>TikTok @muslim_tovary</span></a><a class="fs" href="${CONTACT.gis}" target="_blank" rel="noopener">${sico('gis')}<span>2ГИС — ${lang==='kk'?'картада':'мы на карте'}</span></a></div>
     </div><div class="wrap copy">© MUSLIM SHOP, Атырау</div></footer>`;
   updateBadge();
   try{waFab()}catch(e){}
