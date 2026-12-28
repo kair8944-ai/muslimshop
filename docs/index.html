@@ -5915,6 +5915,11 @@ html body #app .grid .card.fl .favbtn{width:36px!important;height:36px!important
 html body #app .grid .card.fl .favbtn svg{width:20px!important;height:20px!important}
 /* плавающая кнопка WhatsApp: белая трубка на зелёном */
 html body #wafab svg{fill:#fff!important}
+/* доводка 2026-12-29: цены и тёмные кнопки в фирменных цветах */
+html:root{--gold:#C9A23A;--gold-dark:#0B3D2E;--acc:#0B3D2E}
+html body #app .price,html body #pv .price,html body .total b{color:#0B3D2E!important;-webkit-text-fill-color:#0B3D2E!important}
+html body .btn[class="btn"],html body .btn[class="btn block"]{background:#0B3D2E!important;border-color:#0B3D2E!important;color:#fff!important}
+html body .crumbs a{color:#0B3D2E!important}
 /* общие кнопки */
 html body .btn.gold{background:var(--em)!important;border-color:var(--em)!important;color:#fff!important}
 html body .btn{font-family:"Montserrat",Arial,sans-serif!important}
