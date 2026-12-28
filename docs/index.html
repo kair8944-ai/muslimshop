@@ -879,6 +879,12 @@ html body .card.v2 .ph,html body .grid.rail.big .card.v2 .ph{border-radius:0;asp
 html body .card.v2 .cb{padding:10px 12px 12px}
 html body .grid.rail.big .card.v2 .cb{padding:14px 16px 16px}
 </style>
+<style id="home-2col">
+/* главная: товары по 2 в ряд, листать вниз (2026-12-28) */
+html body #app .grid.home2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;overflow:visible;margin:0;width:100%}
+html body #app:has(.hero2) .grid.home2 .card:nth-child(n){display:flex!important}
+@media(min-width:700px){html body #app .grid.home2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 <style id="flip-style">
 /* ===== Стиль как на flip.kz (2026-11-09) ===== */
 html body .card.fl{position:relative;display:flex;flex-direction:column;background:#fff;border:0;border-radius:16px;padding:0;box-shadow:none;overflow:visible;min-width:0}
@@ -2049,7 +2055,7 @@ function viewHome(){
   const vis=visible();
   const used=new Set(),pick=(f,n)=>{const a=vis.filter(p=>f(p)&&!used.has(p.id)).slice(0,n);a.forEach(p=>used.add(p.id));return a};
   const pop=pick(p=>p.popular,10),neu=pick(p=>p.isNew,10),fea=pick(p=>p.featured,10);
-  const sec=(title,arr,rail,href)=>arr.length?`<section class="swsec"><div class="swh"><h2>${title}</h2>${href?`<a class="swall" href="${href}">${lang==='kk'?'Барлығы':'Все'} ›</a>`:''}</div><div class="grid rail big">${arr.map(card).join('')}</div></section>`:'';
+  const sec=(title,arr,rail,href)=>arr.length?`<section class="swsec"><div class="swh"><h2>${title}</h2>${href?`<a class="swall" href="${href}">${lang==='kk'?'Барлығы':'Все'} ›</a>`:''}</div><div class="grid home2">${arr.slice(0,6).map(card).join('')}</div></section>`:'';
   const inF=a=>a.slice().sort((x,y)=>(x.status==='in'?0:1)-(y.status==='in'?0:1));
   const catRails=main.slice(0,8).map(c=>sec(esc(L(c.name)),inF(vis.filter(p=>p.cat===c.id)).slice(0,10),1,`#/catalog?cat=${esc(c.id)}`)).join('');
   const tile=c=>`<a class="cat" href="#/catalog?cat=${esc(c.id)}"><span>${esc(L(c.name))}</span><small>${t('itemsn')} ${vis.filter(p=>p.cat===c.id).length}</small></a>`;
@@ -2058,7 +2064,7 @@ function viewHome(){
   <section id="cats" style="padding-top:28px"><h2>${t('cats')}</h2>
     <div class="cats">${main.concat(rest).map(tile).join('')}</div>
   </section>
-  ${(pop.length||neu.length||fea.length)?sec(t('popular'),pop,1)+sec(t('news'),neu,1)+sec(t('featured'),fea,1):sec(t('all_items'),vis.slice(0,12),1,'#/catalog')}
+  ${(pop.length||neu.length||fea.length)?sec(t('popular'),pop,1,pop.length>6?'#/catalog?pop=1':'')+sec(t('news'),neu,1,neu.length>6?'#/catalog?neu=1':'')+sec(t('featured'),fea,1):sec(t('all_items'),vis.slice(0,12),1,'#/catalog')}
   <section><a class="btn block" href="#/catalog">${t('all_items')} (${vis.length})</a></section>
   <section id="about"><h2>${t('about')}</h2><div class="about">${t('about_txt')}</div></section>
   <section id="contacts"><h2>${t('contacts')}</h2>${contactBox()}</section>`;
