@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>/* тёмная тема по умолчанию; светлая, если клиент сам выбрал */try{if(localStorage.getItem('ms_theme')!=='light')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<script>/* фирменный стиль: всегда светлая тема */try{localStorage.setItem('ms_theme','light');document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MUSLIM SHOP — Купить халяль витамины iHerb в Атырау | Бутик №24</title>
 <meta name="description" content="Оригинальные халяль-витамины, БАДы, мед и товары для здоровья в Атырау. Бутик №24. Быстрая доставка по Казахстану. Ежедневно с 10:00 до 19:00.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://muslimshop.kz/">
 <meta name="google-site-verification" content="VdmeguAl3Ag03k32Acu6_iegpF5o1WQWGoscemWyHKw">
 <meta name="yandex-verification" content="cf2416caf97d35c3">
@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=PT+Sans:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=PT+Sans:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=PT+Sans:wght@400;700&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=PT+Sans:wght@400;700&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --black:#141414; --graphite:#2A2B2D; --graphite2:#3A3B3E;
@@ -2053,22 +2053,29 @@ function bundlesBlock(){
 }
 function viewHome(){
   const main=DB.cats.filter(c=>c.main),rest=DB.cats.filter(c=>!c.main);
-  const vis=visible();
+  const vis=visible(),kk=lang==='kk';
   const used=new Set(),pick=(f,n)=>{const a=vis.filter(p=>f(p)&&!used.has(p.id)).slice(0,n);a.forEach(p=>used.add(p.id));return a};
   const pop=pick(p=>p.popular,10),neu=pick(p=>p.isNew,10),fea=pick(p=>p.featured,10);
-  const sec=(title,arr,rail,href)=>arr.length?`<section class="swsec"><div class="swh"><h2>${title}</h2>${href?`<a class="swall" href="${href}">${lang==='kk'?'Барлығы':'Все'} ›</a>`:''}</div><div class="grid home2">${arr.slice(0,6).map(card).join('')}</div></section>`:'';
-  const inF=a=>a.slice().sort((x,y)=>(x.status==='in'?0:1)-(y.status==='in'?0:1));
-  const catRails=main.slice(0,8).map(c=>sec(esc(L(c.name)),inF(vis.filter(p=>p.cat===c.id)).slice(0,10),1,`#/catalog?cat=${esc(c.id)}`)).join('');
-  const tile=c=>`<a class="cat" href="#/catalog?cat=${esc(c.id)}"><span>${esc(L(c.name))}</span><small>${t('itemsn')} ${vis.filter(p=>p.cat===c.id).length}</small></a>`;
-  return `${homeFind()}<div class="hero hero2"><div class="htxt"><div class="kick">${t('hero_kick')}</div><div class="hl">${t('hero_hl')}</div><h1 class="hsub">${t('hero_h')}</h1><p>${t('hero_sub2')}</p><div class="hacts"><a class="btn gold" href="#/catalog">${t('catalog')}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}">${t('btn_wa')}</a></div><div class="fsline">🚚 ${lang==='kk'?'Атырау бойынша тегін жеткізу — 15 000 ₸-ден бастап':'Бесплатная доставка по Атырау от 15 000 ₸'}</div><a class="btn call block" href="tel:+77781754241">${PH}<span class="cl"><b>${t('call')}</b><small>${CONTACT.phone}</small></span></a>${searchBox()}</div></div>
+  const sec=(title,arr,rail,href)=>arr.length?`<section class="swsec bsec"><div class="swh"><h2>${title}</h2>${href?`<a class="swall" href="${href}">${kk?'Барлығы':'Все'} ›</a>`:''}</div><div class="grid home2">${arr.slice(0,6).map(card).join('')}</div></section>`:'';
+  const all=main.concat(rest).filter(c=>vis.some(p=>p.cat===c.id));
+  const cimg=c=>{const p=vis.find(p=>p.cat===c.id&&p.img&&p.status==='in')||vis.find(p=>p.cat===c.id&&p.img);return p?thSrc(p):''};
+  const tile=c=>{const im=cimg(c),n=vis.filter(p=>p.cat===c.id).length;return `<a class="btile" href="#/catalog?cat=${esc(c.id)}"><span class="barch">${im?`<img src="${esc(im)}" alt="" loading="lazy" decoding="async">`:''}</span><b>${esc(cleanName(L(c.name)))}</b><small>${n} ${kk?'тауар':'товаров'}</small></a>`};
+  const ic={ok:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',car:'<svg viewBox="0 0 24 24"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10.5a6 6 0 0 1 12 0C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>'};
+  return `<div class="bhero"><div class="bkick">${kk?'Денсаулық · Рухани · Жайлылық':'Здоровье · Духовность · Комфорт'}</div>
+    <h1 class="bh1">${t('hero_hl')}</h1><p class="bsub">${t('hero_sub2')}</p>
+    <div class="bacts"><a class="btn bprim" href="#/catalog">${t('catalog')}</a><a class="btn bline" target="_blank" rel="noopener" href="https://wa.me/${CONTACT.wa}">WhatsApp</a></div>
+    <a class="bcall" href="tel:+77781754241">${kk?'Қоңырау шалу':'Позвонить'}: ${CONTACT.phone}</a></div>
+  <div class="btrust"><div>${ic.ok}<span>${kk?'Түпнұсқа тауарлар':'Оригинальные товары'}</span></div><div>${ic.car}<span>${kk?'Атырау бойынша 15 000 ₸-ден тегін':'Бесплатно по Атырау от 15 000 ₸'}</span></div><div>${ic.pin}<span>${kk?'Дина базары, 24-бутик':'Рынок Дина, бутик 24'}</span></div></div>
   ${banner()}
-  <section id="cats" style="padding-top:28px"><h2>${t('cats')}</h2>
-    <div class="cats">${main.concat(rest).map(tile).join('')}</div>
+  <section id="cats" class="bsec"><div class="swh"><h2>${t('cats')}</h2></div>
+    <div class="bcats">${all.slice(0,6).map(tile).join('')}</div>
+    ${all.length>6?`<div class="bcats cats-extra" id="catsx">${all.slice(6).map(tile).join('')}</div><button type="button" class="btn ball" data-act="allcats">${t('allcats')}</button>`:''}
   </section>
   ${(pop.length||neu.length||fea.length)?sec(t('popular'),pop,1,pop.length>6?'#/catalog?pop=1':'')+sec(t('news'),neu,1,neu.length>6?'#/catalog?neu=1':'')+sec(t('featured'),fea,1):sec(t('all_items'),vis.slice(0,12),1,'#/catalog')}
-  <section><a class="btn block" href="#/catalog">${t('all_items')} (${vis.length})</a></section>
-  <section id="about"><h2>${t('about')}</h2><div class="about">${t('about_txt')}</div></section>
-  <section id="contacts"><h2>${t('contacts')}</h2>${contactBox()}</section>`;
+  <section class="bsec"><a class="btn ball" href="#/catalog">${t('all_items')} (${vis.length})</a></section>
+  ${homeFind()}
+  <section id="about" class="bsec"><h2>${t('about')}</h2><div class="about">${t('about_txt')}</div></section>
+  <section id="contacts" class="bsec"><h2>${t('contacts')}</h2>${contactBox()}</section>`;
 }
 function homeFind(){
   const kk=lang==='kk';
@@ -5836,5 +5843,98 @@ body .hacts .btn,body .cbbtns .btn,body .shopbtns .btn{min-width:0}
 @media(max-width:400px){#bnav a span{font-size:11px}}
 </style>
 
+<style id="brand-2027">
+/* ===== ФИРМЕННЫЙ СТИЛЬ MUSLIM SHOP (эксперимент 2026-12-29) ===== */
+:root{--em:#0B3D2E;--em2:#145A43;--gd:#D4AF37;--gd2:#B8952B;--bg:#F5F1E6;--gr:#1F1F1F;--ln:#E6DFCC;--mut:#6B6A64}
+html body{font-family:"Montserrat",Arial,sans-serif!important;background:var(--bg)!important;color:var(--gr)!important;-webkit-text-stroke:0!important}
+html body h1,html body h2,html body h3,html body .bh1{font-family:"Playfair Display",Georgia,serif!important;color:var(--em)!important;-webkit-text-fill-color:var(--em)!important;background:none!important;animation:none!important;text-shadow:none!important}
+html body h2{font-size:26px!important;font-weight:600!important;letter-spacing:0!important;border:0!important;padding:0!important;margin:0 0 14px!important;text-transform:none!important}
+html body h2::after,html body h2::before{display:none!important}
+html body #app section{background:none!important}
+/* шапка */
+html body header{background:var(--em)!important;border-bottom:1px solid rgba(212,175,55,.35)!important;box-shadow:none!important}
+html body header .logo{font-family:"Playfair Display",Georgia,serif!important;font-weight:700!important;color:var(--gd)!important;-webkit-text-fill-color:var(--gd)!important;background:none!important;animation:none!important;letter-spacing:.08em!important}
+html body header .logo small{font-family:"Montserrat",Arial,sans-serif!important;color:rgba(245,241,230,.75)!important;-webkit-text-fill-color:rgba(245,241,230,.75)!important;border-top-color:rgba(212,175,55,.35)!important;letter-spacing:.12em!important}
+html body header #themebtn{display:none!important}
+html body header .hbtn,html body header #menubtn{background:transparent!important;border:1px solid rgba(212,175,55,.45)!important;color:var(--gd)!important}
+html body header #menubtn .m-t{color:rgba(245,241,230,.8)!important;font-family:"Montserrat",Arial,sans-serif!important}
+html body header .langsw{border:1px solid rgba(212,175,55,.45)!important;background:transparent!important}
+html body header .langsw button{background:transparent!important;color:rgba(245,241,230,.85)!important;font-family:"Montserrat",Arial,sans-serif!important}
+html body header .langsw button.on{background:var(--gd)!important;color:var(--em)!important}
+/* поиск */
+html body .hsearch{background:var(--em)!important;border:0!important;box-shadow:none!important;padding-bottom:12px!important}
+html body .hsearch input{background:#fff!important;border:0!important;border-radius:14px 0 0 14px!important;color:var(--gr)!important;font-family:"Montserrat",Arial,sans-serif!important;font-size:16px!important}
+html body .hsearch button{background:var(--gd)!important;color:var(--em)!important;border:0!important;border-radius:0 14px 14px 0!important}
+/* герой */
+html body .bhero{margin:16px 0 0;padding:30px 22px 26px;border-radius:24px;background:radial-gradient(120% 90% at 100% 0%,rgba(212,175,55,.16),transparent 60%),linear-gradient(160deg,#0E4A37,#0B3D2E 60%,#082E23);color:#F5F1E6;position:relative;overflow:hidden}
+html body .bhero::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(212,175,55,.28)}
+html body .bkick{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gd)}
+html body .bhero .bh1{font-size:36px!important;line-height:1.12!important;font-weight:600!important;margin:12px 0 12px!important;color:#F5F1E6!important;-webkit-text-fill-color:#F5F1E6!important}
+html body .bhero .bh1 em{font-style:italic;color:var(--gd);-webkit-text-fill-color:var(--gd)}
+html body .bsub{font-size:16px;line-height:1.5;color:rgba(245,241,230,.85);margin:0 0 20px}
+html body .bacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .btn.bprim,html body .btn.bline,html body .btn.ball{min-height:52px;border-radius:14px!important;font-family:"Montserrat",Arial,sans-serif!important;font-weight:700!important;font-size:16px!important;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;text-transform:none!important;box-shadow:none!important}
+html body .btn.bprim{background:var(--gd)!important;border:1px solid var(--gd)!important;color:var(--em)!important}
+html body .btn.bline{background:transparent!important;border:1px solid rgba(245,241,230,.55)!important;color:#F5F1E6!important}
+html body .bcall{display:block;margin-top:16px;color:rgba(245,241,230,.85);font-size:15px;font-weight:600;text-decoration:none}
+/* преимущества */
+html body .btrust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+html body .btrust div{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1.3;color:var(--em)}
+html body .btrust svg{width:26px;height:26px;fill:none;stroke:var(--gd2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* секции */
+html body .bsec{padding-top:32px!important}
+html body .swh{display:flex;align-items:baseline;justify-content:space-between}
+html body .swall{color:var(--em)!important;font-weight:700;font-size:15px;font-family:"Montserrat",Arial,sans-serif}
+/* категории: 2x3, арки */
+html body .bcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+html body .bcats.cats-extra{margin-top:14px}
+html body .bcats.cats-extra:not(.open){display:none}
+html body .btile{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:10px 10px 14px}
+html body .barch{display:block;width:100%;aspect-ratio:1/1;border-radius:999px 999px 14px 14px;background:linear-gradient(170deg,#E9F0EB,#D5E3DA);overflow:hidden}
+html body .barch img{width:100%;height:100%;object-fit:cover;display:block}
+html body .btile b{margin-top:10px;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:17px;line-height:1.2;color:var(--em)}
+html body .btile small{margin-top:4px;font-size:12px;color:var(--mut)}
+html body .btn.ball{width:100%;margin-top:14px;background:transparent!important;border:1.5px solid var(--em)!important;color:var(--em)!important}
+/* карточки товаров */
+html body #app .grid .card.fl{background:#fff!important;border:1px solid var(--ln)!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden}
+html body #app .grid .card.fl .flph{background:#fff!important;border-radius:0!important;aspect-ratio:3/4!important}
+html body #app .grid .card.fl .flb{padding:12px 12px 14px!important;gap:6px!important}
+html body #app .grid .card.fl .flpr{font-family:"Montserrat",Arial,sans-serif!important;padding-right:0!important}
+html body #app .grid .card.fl .flpr b{font-size:19px!important;font-weight:700!important;color:var(--em)!important}
+html body #app .grid .card.fl .flpr s{font-size:13px!important;color:#9a968b!important}
+html body #app .grid .card.fl .flnm{font-size:14px!important;line-height:1.35!important;color:var(--gr)!important;font-weight:500!important;-webkit-line-clamp:2!important}
+html body #app .grid .card.fl .flst{font-size:12px!important;font-weight:600!important;color:var(--em2)!important}
+html body #app .grid .card.fl .flst.out{color:#A0473D!important}
+html body #app .grid .card.fl .flbd span{font-size:11px!important;font-weight:700!important;border-radius:6px!important;padding:2px 7px!important}
+html body #app .grid .card.fl .flbd .bn{background:transparent!important;color:var(--gd2)!important;border:1px solid var(--gd)!important}
+html body #app .grid .card.fl .flbd .bd{background:#A0473D!important;color:#fff!important}
+html body #app .grid .card.fl .flcart{width:44px!important;height:44px!important;right:10px!important;bottom:-22px!important;background:var(--em)!important;color:var(--gd)!important;box-shadow:0 4px 12px rgba(11,61,46,.25)!important}
+html body #app .grid .card.fl .flcart svg{width:21px!important;height:21px!important}
+html body #app .grid .card.fl .flcart[disabled]{background:#D9D5CA!important;color:#8d8a80!important;box-shadow:none!important}
+html body #app .grid .card.fl .favbtn{width:36px!important;height:36px!important;top:8px!important;right:8px!important}
+html body #app .grid .card.fl .favbtn svg{width:20px!important;height:20px!important}
+/* общие кнопки */
+html body .btn.gold{background:var(--em)!important;border-color:var(--em)!important;color:#fff!important}
+html body .btn{font-family:"Montserrat",Arial,sans-serif!important}
+/* блок «Как нас найти», о магазине, контакты */
+html body #homefind h2::first-letter{font-size:inherit}
+html body .shopcard,html body .about,html body .contacts,html body .desc,html body .filters,html body .line-item,html body .form,html body .empty{background:#fff!important;border:1px solid var(--ln)!important;border-radius:18px!important;box-shadow:none!important;color:var(--gr)!important}
+html body .about{font-size:16px!important;line-height:1.6!important}
+html body .btn.call{background:#fff!important;border:1.5px solid var(--em)!important;color:var(--em)!important}
+html body .soc{background:var(--em)!important;border-left:0!important;border-radius:14px!important}
+/* нижнее меню */
+html body #bnav{background:#fff!important;border-top:1px solid var(--ln)!important;box-shadow:0 -4px 16px rgba(11,61,46,.06)!important}
+html body #bnav a{color:#8A877E!important;font-family:"Montserrat",Arial,sans-serif!important}
+html body #bnav a svg{stroke:currentColor!important}
+html body #bnav a.on{color:var(--em)!important}
+html body #bnav a[data-r="wa"]{color:#1F9D55!important}
+/* подвал */
+html body footer{background:var(--em)!important;color:rgba(245,241,230,.85)!important;border-top:0!important}
+html body footer h3{color:var(--gd)!important;font-family:"Playfair Display",Georgia,serif!important}
+html body footer a{color:#F5F1E6!important}
+/* каталог: фильтры-чипсы */
+html body .chips a,html body .chips button{border-radius:999px!important;font-family:"Montserrat",Arial,sans-serif!important}
+html body .chips .on,html body .chips a.on{background:var(--em)!important;color:#fff!important;border-color:var(--em)!important}
+</style>
 </body>
 </html>
