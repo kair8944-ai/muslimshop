@@ -3510,6 +3510,49 @@ function sgScale(im,dw,dh){
   }
   return cur;
 }
+/* обрезка фото для сторис: рамка, хранится для каждого товара и фото; само фото товара не меняется */
+function sgCropIm(im,cr){
+  if(!cr||!(cr.w<.995||cr.h<.995))return im;
+  const sx=Math.round(cr.x*im.width),sy=Math.round(cr.y*im.height),sw=Math.max(1,Math.round(cr.w*im.width)),sh=Math.max(1,Math.round(cr.h*im.height));
+  const t=document.createElement('canvas');t.width=sw;t.height=sh;t.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,sw,sh);return t;
+}
+const sgCropKey=()=>SG.id+'|'+SG.ii;
+const sgCropGet=()=>(LS.get('ms_story_crop',{})||{})[sgCropKey()]||null;
+function sgCropOpen(){
+  const src=SG.imgs[SG.ii];if(!src)return;
+  let r=Object.assign({x:0,y:0,w:1,h:1},sgCropGet()||{});
+  const ov=document.createElement('div');ov.id='sgcrop';
+  ov.style.cssText='position:fixed;inset:0;z-index:310;background:#0b0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;touch-action:none';
+  ov.innerHTML='<div style="color:#fff;font-weight:700">✂️ Выделите рамкой то, что оставить</div>'
+   +'<div id="sgcbox" style="position:relative;overflow:hidden;line-height:0;user-select:none;-webkit-user-select:none;border-radius:6px"><img id="sgcimg" alt="" draggable="false" style="max-width:92vw;max-height:64vh;display:block;pointer-events:none"><div class="sgm" style="position:absolute;background:rgba(0,0,0,.62);pointer-events:none"></div><div class="sgm" style="position:absolute;background:rgba(0,0,0,.62);pointer-events:none"></div><div class="sgm" style="position:absolute;background:rgba(0,0,0,.62);pointer-events:none"></div><div class="sgm" style="position:absolute;background:rgba(0,0,0,.62);pointer-events:none"></div><div id="sgcr" style="position:absolute;border:2px solid #e0bd72;cursor:move;touch-action:none;box-sizing:border-box"></div></div>'
+   +'<div style="color:#aaa;font-size:13px;text-align:center;max-width:340px">Тяните рамку за середину, чтобы двигать, и за золотые углы, чтобы менять размер.</div>'
+   +'<div style="display:flex;gap:8px"><button type="button" class="btn sm line" data-c="reset">Сбросить</button><button type="button" class="btn sm line" data-c="cancel">Отмена</button><button type="button" class="btn sm gold" data-c="ok">Готово</button></div>';
+  document.body.appendChild(ov);
+  const box=ov.querySelector('#sgcbox'),rc=ov.querySelector('#sgcr'),img=ov.querySelector('#sgcimg');img.src=src;
+  rc.innerHTML='<div style="position:absolute;left:33.3%;right:33.3%;top:0;bottom:0;border-left:1px solid rgba(224,189,114,.45);border-right:1px solid rgba(224,189,114,.45);pointer-events:none"></div><div style="position:absolute;top:33.3%;bottom:33.3%;left:0;right:0;border-top:1px solid rgba(224,189,114,.45);border-bottom:1px solid rgba(224,189,114,.45);pointer-events:none"></div>'
+   +['nw','ne','sw','se'].map(h=>'<div data-h="'+h+'" style="position:absolute;width:30px;height:30px;background:#e0bd72;border:2px solid #0b3d2e;border-radius:50%;box-sizing:border-box;touch-action:none;'+(h[0]==='n'?'top:-3px;':'bottom:-3px;')+(h[1]==='w'?'left:-3px;':'right:-3px;')+'"></div>').join('');
+  const mk=[...ov.querySelectorAll('.sgm')],P=v=>v*100+'%',SET=(el,l,t,w,h)=>{el.style.left=P(l);el.style.top=P(t);el.style.width=P(w);el.style.height=P(h)};
+  const draw=()=>{SET(rc,r.x,r.y,r.w,r.h);SET(mk[0],0,0,1,r.y);SET(mk[1],0,r.y+r.h,1,1-r.y-r.h);SET(mk[2],0,r.y,r.x,r.h);SET(mk[3],r.x+r.w,r.y,1-r.x-r.w,r.h)};draw();
+  const MIN=.15,cl=(v,a,b)=>Math.min(Math.max(v,a),b);let drag=null;
+  rc.addEventListener('pointerdown',e=>{e.preventDefault();const b=box.getBoundingClientRect();drag={h:(e.target.dataset&&e.target.dataset.h)||'m',sx:e.clientX,sy:e.clientY,o:Object.assign({},r),bw:b.width,bh:b.height};try{rc.setPointerCapture(e.pointerId)}catch(x){}});
+  rc.addEventListener('pointermove',e=>{
+    if(!drag)return;e.preventDefault();
+    const dx=(e.clientX-drag.sx)/drag.bw,dy=(e.clientY-drag.sy)/drag.bh,o=drag.o,h=drag.h;let x=o.x,y=o.y,w=o.w,hh=o.h;
+    if(h==='m'){x=cl(o.x+dx,0,1-o.w);y=cl(o.y+dy,0,1-o.h)}
+    else{
+      if(h[1]==='w'){x=cl(o.x+dx,0,o.x+o.w-MIN);w=o.x+o.w-x}else{w=cl(o.w+dx,MIN,1-o.x)}
+      if(h[0]==='n'){y=cl(o.y+dy,0,o.y+o.h-MIN);hh=o.y+o.h-y}else{hh=cl(o.h+dy,MIN,1-o.y)}
+    }
+    r={x,y,w,h:hh};draw();
+  });
+  const end=()=>{drag=null};rc.addEventListener('pointerup',end);rc.addEventListener('pointercancel',end);
+  ov.addEventListener('click',e=>{
+    const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c;
+    if(a==='reset'){r={x:0,y:0,w:1,h:1};draw();return}
+    if(a==='ok'){const all=LS.get('ms_story_crop',{})||{},k=sgCropKey();if(r.w>.995&&r.h>.995)delete all[k];else all[k]={x:+r.x.toFixed(4),y:+r.y.toFixed(4),w:+r.w.toFixed(4),h:+r.h.toFixed(4)};LS.set('ms_story_crop',all);ov.remove();sgRender();return}
+    if(a==='cancel')ov.remove();
+  });
+}
 const SG={cv:null,id:'',p:null,imgs:[],ii:0,si:0,tok:0,price:true,safe:true,o:{},caption:''};
 /* что показывать на сторис: запоминается на телефоне */
 const SG_TG=[['name','Название'],['cat','Категория'],['badge','Значок NEW/ХИТ'],['wa','Номер WhatsApp'],['site','Сайт'],['logo','Логотип']];
@@ -3541,7 +3584,7 @@ async function sgDraw(p,imgSrc,st,opt){
   const showCat=opt.cat!==false,showBadge=opt.badge!==false,showWa=opt.wa!==false,showSite=opt.site!==false,showLogo=opt.logo!==false,showName=opt.name!==false,caption=String(opt.caption||'').trim();
   await sgFonts();
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  const c=cv.getContext('2d'),im=await sgLoad(imgSrc),logo=showLogo?await sgLogo().catch(()=>null):null;
+  const c=cv.getContext('2d'),im0=await sgLoad(imgSrc),im=sgCropIm(im0,opt.crop),logo=showLogo?await sgLogo().catch(()=>null):null;
   st=sgAuto(st,im);
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
   const SERIF='"Playfair Display",Georgia,"Times New Roman",serif',SANS='"PT Sans","Segoe UI",Arial,sans-serif';
@@ -3573,7 +3616,7 @@ async function sgDraw(p,imgSrc,st,opt){
   if(showCat&&cat&&(cat.ru||cat.kk)){c.fillStyle=st.sub;c.font='700 28px '+SANS;c.fillText(String(cat.ru||cat.kk).toUpperCase(),W/2,y-4);y-=42}
   /* фото: как можно крупнее. Узкое высокое фото получает больше высоты: логотип уходит в левый верхний угол, а фото поднимается вверх */
   const bw=W-72;
-  const lay=top=>{const bh=y-12-top,sc=Math.min(bw/im.width,bh/im.height),dw=Math.round(im.width*sc),dh=Math.round(im.height*sc);return {dw,dh,px:Math.round((W-dw)/2),py:Math.round(top+(bh-dh)/2)}};
+  const lay=top=>{const bh=y-12-top,sc=Math.min(bw/im.width,bh/im.height,im!==im0?1:99),dw=Math.round(im.width*sc),dh=Math.round(im.height*sc);return {dw,dh,px:Math.round((W-dw)/2),py:Math.round(top+(bh-dh)/2)}};
   let LAY=lay(logoY+logoS+14),corner=false;
   if(logo){const LB=lay(safe?logoY:44);if(LB.px>=logoS+56){LAY=LB;corner=true}}
   const dw=LAY.dw,dh=LAY.dh,px=LAY.px,py=LAY.py;
@@ -3787,7 +3830,7 @@ async function sgCardBlob(p,src){
   return new Promise((res,rej)=>{try{cv.toBlob(x=>x?res(x):rej(new Error('blob')),'image/jpeg',.93)}catch(e){rej(e)}});
 }
 /* окно «Сторис» */
-function sgModalClose(){const m=document.getElementById('storymodal');if(m)m.remove();SG.tok++}
+function sgModalClose(){const m=document.getElementById('storymodal');if(m)m.remove();const c=document.getElementById('sgcrop');if(c)c.remove();SG.tok++}
 function sgModalOpen(){
   sgModalClose();
   const m=document.createElement('div');m.id='storymodal';
@@ -3800,7 +3843,7 @@ function sgModalOpen(){
    +'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:420px">'+SG_TG.map(([k,n])=>'<button type="button" class="btn sm line" data-sg="tg" data-k="'+k+'">'+n+'</button>').join('')+'<button type="button" class="btn sm line" data-sg="tiktok">🎵 Для TikTok</button></div>'
    +'<input id="sgcap" type="text" maxlength="90" placeholder="Своя подпись вместо названия (необязательно)" style="width:min(90vw,380px);padding:10px 12px;border-radius:10px;border:1px solid #555;background:#1b1b1e;color:#fff;font-size:15px">'
    +'<div id="sgwrap" style="width:min(74vw,330px);aspect-ratio:9/16;background:#222;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:10px">Рисую…</div>'
-   +'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+(SG.imgs.length>1?'<button type="button" class="btn sm line" data-sg="photo">Другое фото</button>':'')+'<button type="button" class="btn sm gold" data-sg="dl">Скачать</button><button type="button" class="btn sm gold" data-sg="share">Поделиться</button><button type="button" class="btn sm line" data-sg="close">Закрыть</button></div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+(SG.imgs.length>1?'<button type="button" class="btn sm line" data-sg="photo">Другое фото</button>':'')+'<button type="button" class="btn sm line" data-sg="crop">✂️ Обрезать фото</button><button type="button" class="btn sm gold" data-sg="dl">Скачать</button><button type="button" class="btn sm gold" data-sg="share">Поделиться</button><button type="button" class="btn sm line" data-sg="close">Закрыть</button></div>'
    +'<div style="color:#bbb;font-size:13px;text-align:center;max-width:340px">Нажмите «Поделиться» и выберите Instagram, TikTok или WhatsApp. Либо скачайте картинку и загрузите её в сторис сами.</div>';
   m.addEventListener('click',e=>{
     const b=e.target.closest('[data-sg]');if(!b)return;
@@ -3812,6 +3855,7 @@ function sgModalOpen(){
     else if(a==='tg'){const k=b.dataset.k;SG.o[k]=!SG.o[k];LS.set('ms_story_opts',SG.o);sgRender()}
     else if(a==='tiktok'){SG.o.cat=false;SG.o.wa=false;SG.o.name=true;SG.o.site=true;LS.set('ms_story_opts',SG.o);sgRender()}
     else if(a==='photo'){SG.ii=(SG.ii+1)%SG.imgs.length;sgRender()}
+    else if(a==='crop')sgCropOpen();
     else if(a==='dl')sgDownload();
     else if(a==='share')sgShare();
   });
@@ -3822,7 +3866,7 @@ async function sgRender(){
   const tok=++SG.tok,w=document.getElementById('sgwrap');if(!w)return;
   w.textContent='Рисую…';
   try{
-    const cv=await sgDraw(SG.p,SG.imgs[SG.ii],SG_STYLES[SG.si],Object.assign({price:SG.price,safe:SG.safe,caption:SG.caption},SG.o));
+    const cv=await sgDraw(SG.p,SG.imgs[SG.ii],SG_STYLES[SG.si],Object.assign({price:SG.price,safe:SG.safe,caption:SG.caption,crop:sgCropGet()},SG.o));
     const w2=document.getElementById('sgwrap');
     if(tok!==SG.tok||!w2)return;
     SG.cv=cv;cv.style.cssText='width:100%;height:100%;display:block';w2.textContent='';w2.appendChild(cv);
