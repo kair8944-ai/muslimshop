@@ -3510,7 +3510,10 @@ function sgScale(im,dw,dh){
   }
   return cur;
 }
-const SG={cv:null,id:'',p:null,imgs:[],ii:0,si:0,tok:0,price:true,safe:true};
+const SG={cv:null,id:'',p:null,imgs:[],ii:0,si:0,tok:0,price:true,safe:true,o:{},caption:''};
+/* что показывать на сторис: запоминается на телефоне */
+const SG_TG=[['name','Название'],['cat','Категория'],['badge','Значок NEW/ХИТ'],['wa','Номер WhatsApp'],['site','Сайт'],['logo','Логотип']];
+const sgOptsLoad=()=>{const o=LS.get('ms_story_opts',{})||{},r={};SG_TG.forEach(([k])=>r[k]=o[k]!==false);return r};
 const sgLoad=src=>new Promise((res,rej)=>{const im=new Image();if(/^https?:/i.test(src)&&src.indexOf(location.origin)!==0)im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>rej(new Error('Не удалось загрузить фото'));im.src=src});
 let sgLogoP=null;const sgLogo=()=>sgLogoP||(sgLogoP=sgLoad(SG_LOGO_SRC));
 async function sgFonts(){try{await Promise.all([document.fonts.load('700 60px "Playfair Display"','MUSLIM SHOP Аа Әә'),document.fonts.load('700 40px "PT Sans"','Aa Аа Әә Ққ ₸'),document.fonts.load('400 40px "PT Sans"','Aa Аа Әә Ққ ₸')])}catch(e){}}
@@ -3535,9 +3538,10 @@ function sgBadge(p){
 async function sgDraw(p,imgSrc,st,opt){
   opt=opt||{};
   const showPrice=opt.price!==false&&p.price>0,safe=opt.safe!==false;
+  const showCat=opt.cat!==false,showBadge=opt.badge!==false,showWa=opt.wa!==false,showSite=opt.site!==false,showLogo=opt.logo!==false,showName=opt.name!==false,caption=String(opt.caption||'').trim();
   await sgFonts();
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  const c=cv.getContext('2d'),im=await sgLoad(imgSrc),logo=await sgLogo().catch(()=>null);
+  const c=cv.getContext('2d'),im=await sgLoad(imgSrc),logo=showLogo?await sgLogo().catch(()=>null):null;
   st=sgAuto(st,im);
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
   const SERIF='"Playfair Display",Georgia,"Times New Roman",serif',SANS='"PT Sans","Segoe UI",Arial,sans-serif';
@@ -3547,16 +3551,16 @@ async function sgDraw(p,imgSrc,st,opt){
   const logoS=safe?96:80,logoY=safe?236:36;
   c.textAlign='center';c.textBaseline='alphabetic';
   /* низ: кнопка WhatsApp, а под ней «Наш сайт». Всё считаем снизу вверх, остальное место отдаём фото */
-  const SITE_B=safe?1668:1852,BOTTOM=SITE_B-60;
+  const SITE_B=safe?1668:1852,BOTTOM=showSite?SITE_B-60:SITE_B;
   let y=BOTTOM;
-  const btnH=120,btnTop=y-btnH;y=btnTop-18;
+  const btnH=showWa?120:0,btnTop=y-btnH;y=btnTop-(showWa?18:0);
   let pillTop=0,pillH=96,prTxt='',pw=0,oldTxt='';
   if(showPrice){
     prTxt=money(p.price);c.font='700 74px '+SANS;pw=c.measureText(prTxt).width+110;
     pillTop=y-pillH;y=pillTop-12;
     if(p.old>p.price){oldTxt=money(p.old);y-=54}
   }else y-=4;
-  const nm=p.name.ru||p.name.kk||'';
+  const nm=caption||(showName?(p.name.ru||p.name.kk||''):'');
   let nf=60,lines=[];
   for(;nf>=40;nf-=4){c.font='700 '+nf+'px '+SERIF;lines=sgWrap(c,nm,980,2);if(lines.length<2||c.measureText(lines[lines.length-1]).width<980&&!/…$/.test(lines[lines.length-1]))break}
   if(nf<40)nf=40;
@@ -3566,7 +3570,7 @@ async function sgDraw(p,imgSrc,st,opt){
   lines.forEach((l,i)=>c.fillText(l,W/2,nameTop+(i+1)*lh-Math.round(lh*.2)));
   y=nameTop-8;
   const cat=(DB.cats.find(x=>x.id===p.cat)||{}).name;
-  if(cat&&(cat.ru||cat.kk)){c.fillStyle=st.sub;c.font='700 28px '+SANS;c.fillText(String(cat.ru||cat.kk).toUpperCase(),W/2,y-4);y-=42}
+  if(showCat&&cat&&(cat.ru||cat.kk)){c.fillStyle=st.sub;c.font='700 28px '+SANS;c.fillText(String(cat.ru||cat.kk).toUpperCase(),W/2,y-4);y-=42}
   /* фото: как можно крупнее. Узкое высокое фото получает больше высоты: логотип уходит в левый верхний угол, а фото поднимается вверх */
   const bw=W-72;
   const lay=top=>{const bh=y-12-top,sc=Math.min(bw/im.width,bh/im.height),dw=Math.round(im.width*sc),dh=Math.round(im.height*sc);return {dw,dh,px:Math.round((W-dw)/2),py:Math.round(top+(bh-dh)/2)}};
@@ -3578,7 +3582,7 @@ async function sgDraw(p,imgSrc,st,opt){
   c.save();sgRR(c,px,py,dw,dh,26);c.clip();c.drawImage(sgScale(im,dw,dh),px,py,dw,dh);c.restore();
   c.strokeStyle=st.acc;c.lineWidth=4;sgRR(c,px,py,dw,dh,26);c.stroke();
   /* значок: если цена скрыта, скидку не показываем, но NEW и ХИТ остаются */
-  let b=sgBadge(p);
+  let b=showBadge?sgBadge(p):'';
   if(!showPrice&&/^-/.test(b))b=p.isNew?'NEW':((p.popular||p.featured)?'ХИТ':'');
   if(b){
     const r=66,bx=Math.min(px+dw-8,W-r-30),byy=Math.max(py+8,94);
@@ -3595,15 +3599,19 @@ async function sgDraw(p,imgSrc,st,opt){
     c.fillStyle=st.pillTxt;c.font='700 74px '+SANS;c.fillText(prTxt,W/2,pillTop+pillH-24);
   }
   /* кнопка WhatsApp */
+  if(showWa){
   c.fillStyle='#25D366';sgRR(c,140,btnTop,800,btnH,btnH/2);c.fill();
   c.fillStyle='#021a0c';c.font='700 38px '+SANS;c.fillText('Заказать в WhatsApp',W/2,btnTop+46);
   c.font='700 50px '+SANS;c.fillText(CONTACT.phone,W/2,btnTop+101);
+  }
   /* под кнопкой: «Наш сайт: muslimshop.kz» */
+  if(showSite){
   c.textAlign='left';
   c.font='400 32px '+SANS;const lw=c.measureText('Наш сайт:').width;
   c.font='700 38px '+SANS;const sw2=c.measureText('muslimshop.kz').width,gap=14,x0=Math.round((W-(lw+gap+sw2))/2);
   c.fillStyle=st.sub;c.font='400 32px '+SANS;c.fillText('Наш сайт:',x0,SITE_B);
   c.fillStyle=st.k==='light'?st.txt:st.acc;c.font='700 38px '+SANS;c.fillText('muslimshop.kz',x0+lw+gap,SITE_B);
+  }
   c.textAlign='center';
   return cv;
 }
@@ -3788,6 +3796,9 @@ function sgModalOpen(){
    +'<div style="display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:4px">'+SG_STYLES.map((s,i)=>'<button type="button" class="btn sm line" data-sg="style" data-i="'+i+'" style="white-space:nowrap">'+s.n+'</button>').join('')+'</div>'
    +'<div style="display:flex;gap:8px"><button type="button" class="btn sm line" data-sg="price" data-v="1">С ценником</button><button type="button" class="btn sm line" data-sg="price" data-v="0">Без ценника</button></div>'
    +'<div style="display:flex;gap:8px"><button type="button" class="btn sm line" data-sg="safe" data-v="1">Для Instagram</button><button type="button" class="btn sm line" data-sg="safe" data-v="0">Крупнее</button></div>'
+   +'<div style="color:#ddd;font-size:13px">Что показывать:</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:420px">'+SG_TG.map(([k,n])=>'<button type="button" class="btn sm line" data-sg="tg" data-k="'+k+'">'+n+'</button>').join('')+'<button type="button" class="btn sm line" data-sg="tiktok">🎵 Для TikTok</button></div>'
+   +'<input id="sgcap" type="text" maxlength="90" placeholder="Своя подпись вместо названия (необязательно)" style="width:min(90vw,380px);padding:10px 12px;border-radius:10px;border:1px solid #555;background:#1b1b1e;color:#fff;font-size:15px">'
    +'<div id="sgwrap" style="width:min(74vw,330px);aspect-ratio:9/16;background:#222;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:10px">Рисую…</div>'
    +'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+(SG.imgs.length>1?'<button type="button" class="btn sm line" data-sg="photo">Другое фото</button>':'')+'<button type="button" class="btn sm gold" data-sg="dl">Скачать</button><button type="button" class="btn sm gold" data-sg="share">Поделиться</button><button type="button" class="btn sm line" data-sg="close">Закрыть</button></div>'
    +'<div style="color:#bbb;font-size:13px;text-align:center;max-width:340px">Нажмите «Поделиться» и выберите Instagram, TikTok или WhatsApp. Либо скачайте картинку и загрузите её в сторис сами.</div>';
@@ -3798,23 +3809,27 @@ function sgModalOpen(){
     else if(a==='style'){SG.si=+b.dataset.i;LS.set('ms_story_style',SG.si);sgRender()}
     else if(a==='price'){SG.price=b.dataset.v==='1';LS.set('ms_story_price',SG.price?1:0);sgRender()}
     else if(a==='safe'){SG.safe=b.dataset.v==='1';LS.set('ms_story_safe',SG.safe?1:0);sgRender()}
+    else if(a==='tg'){const k=b.dataset.k;SG.o[k]=!SG.o[k];LS.set('ms_story_opts',SG.o);sgRender()}
+    else if(a==='tiktok'){SG.o.cat=false;SG.o.wa=false;SG.o.name=true;SG.o.site=true;LS.set('ms_story_opts',SG.o);sgRender()}
     else if(a==='photo'){SG.ii=(SG.ii+1)%SG.imgs.length;sgRender()}
     else if(a==='dl')sgDownload();
     else if(a==='share')sgShare();
   });
+  let capT=0;const ci=m.querySelector('#sgcap');if(ci){ci.value=SG.caption||'';ci.addEventListener('input',()=>{clearTimeout(capT);capT=setTimeout(()=>{SG.caption=ci.value;sgRender()},450)})}
   document.body.appendChild(m);
 }
 async function sgRender(){
   const tok=++SG.tok,w=document.getElementById('sgwrap');if(!w)return;
   w.textContent='Рисую…';
   try{
-    const cv=await sgDraw(SG.p,SG.imgs[SG.ii],SG_STYLES[SG.si],{price:SG.price,safe:SG.safe});
+    const cv=await sgDraw(SG.p,SG.imgs[SG.ii],SG_STYLES[SG.si],Object.assign({price:SG.price,safe:SG.safe,caption:SG.caption},SG.o));
     const w2=document.getElementById('sgwrap');
     if(tok!==SG.tok||!w2)return;
     SG.cv=cv;cv.style.cssText='width:100%;height:100%;display:block';w2.textContent='';w2.appendChild(cv);
     document.querySelectorAll('#storymodal [data-sg="style"]').forEach(b=>{b.className='btn sm '+(+b.dataset.i===SG.si?'gold':'line')});
     document.querySelectorAll('#storymodal [data-sg="price"]').forEach(b=>{b.className='btn sm '+((b.dataset.v==='1')===SG.price?'gold':'line')});
     document.querySelectorAll('#storymodal [data-sg="safe"]').forEach(b=>{b.className='btn sm '+((b.dataset.v==='1')===SG.safe?'gold':'line')});
+    document.querySelectorAll('#storymodal [data-sg="tg"]').forEach(b=>{b.className='btn sm '+(SG.o[b.dataset.k]?'gold':'line')});
   }catch(e){if(tok===SG.tok)w.textContent='Не удалось нарисовать: '+(e&&e.message||e)}
 }
 function sgBlob(){return new Promise((res,rej)=>{try{SG.cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png')}catch(e){rej(e)}})}
@@ -3839,7 +3854,7 @@ async function storyOpen(id){
     SG.p=p;SG.id=String(id).replace(/[^\w-]/g,'');
     SG.imgs=((p.images&&p.images.length)?p.images:[p.img]).filter(x=>typeof x==='string'&&x).slice(0,6);
     if(!SG.imgs.length)throw new Error('У товара нет фото');
-    SG.price=LS.get('ms_story_price',1)!==0;SG.safe=LS.get('ms_story_safe',1)!==0;SG.ii=0;SG.si=Math.min(Math.max(Number(LS.get('ms_story_style',SG_STYLES.length-1))||0,0),SG_STYLES.length-1);
+    SG.price=LS.get('ms_story_price',1)!==0;SG.safe=LS.get('ms_story_safe',1)!==0;SG.o=sgOptsLoad();SG.caption='';SG.ii=0;SG.si=Math.min(Math.max(Number(LS.get('ms_story_style',SG_STYLES.length-1))||0,0),SG_STYLES.length-1);
     sgModalOpen();await sgRender();
   }catch(e){toast('Сторис: '+(e&&e.message||e))}
 }
