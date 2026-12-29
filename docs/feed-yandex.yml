@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-29T00:33"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
+<yml_catalog date="2026-12-29T20:52"><shop><name>MUSLIM SHOP</name><company>MUSLIM SHOP</company><url>https://muslimshop.kz/</url><currencies><currency id="KZT" rate="1"/></currencies><categories>
 <category id="cat-muslim">Исламские товары</category>
 <category id="cat-mufuo6b3">Масло черного тмина</category>
 <category id="cat-iherb">Витамины iHerb</category>
@@ -5570,4 +5570,23 @@ YUME LIFE Marine Fish Collagen Jelly — удобный формат морск�
  Способ применения: не более 1 конфеты в сутки. Только для взрослых мужчин. Не рекомендуется при повышенном давлении, болезнях сердца, приёме лекарств от давления и нитратов. Перед применением рекомендуется консультация специалиста.
 
  Хранить в сухом прохладном месте, недоступном для детей.</description></offer>
+<offer id="MS36077" available="true"><url>https://muslimshop.kz/p/prod-ummed-vitaman-pasta-120g.html</url><price>25000</price><currencyId>KZT</currencyId><categoryId>cat-men</categoryId><picture>https://muslimshop.kz/img/prod-ummed-vitaman-pasta-120g-c46c7380d444.jpg</picture><pickup>true</pickup><delivery>true</delivery><name>UMMED VitaMAN — Натуральная медовая паста для мужчин, 120 г</name><vendor>UMMED VitaMAN</vendor><description>UMMED VitaMAN — натуральная медовая паста для мужчин из Казахстана: мёд, красный женьшень, эпимедиум, мака перуанская и пряные травы. Халал-продукт, зарегистрирован как БАД.
+
+ Чем хорош:
+• Медовая основа и 19 природных компонентов
+• Для энергии, тонуса и выносливости на каждый день
+• Удобно: всего 1/2 ч. л. вечером
+• Банка 120 г
+
+ Состав:
+• Мёд, чёрный тмин, гвоздика, корица, имбирь, семена крапивы, кориандр
+• Красный женьшень, эпимедиум, альпиния, мака перуанская, гинкго билоба
+• Овёс, пыльца, соевая мука, мука и сироп кэроба, маточное молочко, корень солодки
+
+ Как принимать:
+• По 1/2 ч. л. в день вечером, после еды
+• Перед приёмом перемешайте
+
+ Не является лекарственным средством. Не рекомендуется лицам до 18 лет. При диабете и болезнях сердца — только после консультации с врачом. Противопоказано при непереносимости компонентов и аллергии на продукты пчеловодства.
+ Оригинал в наличии в MUSLIM SHOP — Атырау, рынок Дина, бутик №24. Анонимный заказ через WhatsApp, доставка по Казахстану.</description></offer>
 </offers></shop></yml_catalog>
