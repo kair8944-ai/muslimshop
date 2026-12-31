@@ -5577,5 +5577,82 @@ html body .contacts a{color:var(--em)!important}
 /* 10. подсказки поиска */
 html body #sgwrap b,html body .sg b{color:var(--em)!important}
 </style>
+<!-- ИИ-чат MUSLIM SHOP (msai) -->
+<style>
+#msaiBtn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:24;height:50px;padding:0 14px 0 10px;border-radius:26px;border:1.5px solid #D4AF37;background:#0B3D2E;color:#F5F1E6;font:600 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#msaiBtn span.i{font-size:20px}
+#msaiBox{position:fixed;z-index:10050;right:16px;bottom:16px;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 32px);background:#FAF8F4;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a}
+#msaiBox.on{display:flex}
+@media(max-width:639px){#msaiBox{left:0;right:0;top:0;bottom:0;width:auto;max-width:none;height:auto;max-height:none;border-radius:0}}
+#msaiHead{background:#0B3D2E;color:#F5F1E6;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:2px solid #D4AF37}
+#msaiHead b{flex:1;font-size:16px}#msaiHead small{display:block;font-weight:400;color:#bfb08a;font-size:12px}
+#msaiX{background:none;border:0;color:#F5F1E6;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+#msaiLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.msaiM{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.msaiM.u{align-self:flex-end;background:#145A43;color:#fff;border-bottom-right-radius:4px}
+.msaiM.b{align-self:flex-start;background:#fff;border:1px solid #e6dcc3;border-bottom-left-radius:4px}
+.msaiM a{color:#0B3D2E;font-weight:600}.msaiM.u a{color:#F5E3A8}
+.msaiM.t{color:#888;font-style:italic}
+#msaiForm{display:flex;gap:8px;padding:10px;border-top:1px solid #e6dcc3;background:#fff;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#msaiIn{flex:1;border:1px solid #d9cfb6;border-radius:20px;padding:10px 14px;font-size:16px;outline:none;min-width:0}
+#msaiSend{border:0;border-radius:20px;background:#D4AF37;color:#141517;font-weight:700;padding:0 16px;font-size:15px;cursor:pointer}
+#msaiSend:disabled{opacity:.5}
+#msaiNote{font-size:11px;color:#999;text-align:center;padding:0 10px 6px;background:#fff}
+</style>
+<button id="msaiBtn" type="button" aria-label="Чат"><span class="i">💬</span>Сұрақ / Вопрос</button>
+<div id="msaiBox" role="dialog" aria-label="Чат MUSLIM SHOP">
+  <div id="msaiHead"><b>MUSLIM SHOP<small>Онлайн-кеңесші / Онлайн-консультант</small></b><button id="msaiX" type="button" aria-label="Закрыть">×</button></div>
+  <div id="msaiLog"></div>
+  <form id="msaiForm"><input id="msaiIn" autocomplete="off" maxlength="600" placeholder="Сұрақ / Вопрос…"><button id="msaiSend" type="submit">➤</button></form>
+  <div id="msaiNote">ИИ қателесуі мүмкін · ИИ может ошибаться. Тапсырыс / Заказ: WhatsApp +7 778 175 42 41</div>
+</div>
+<script>
+(function(){
+var URL_='https://muslimshop-chat.kair8944.workers.dev/';
+var WA='https://wa.me/77781754241';
+var RELAY='https://muslimshop.kair7877.workers.dev';/* тот же бот, что присылает уведомления о посетителях */
+function isOwner(){try{return localStorage.getItem('ignore_admin_analytics')==='true'}catch(e){return false}}
+function cid(){try{var v=localStorage.getItem('app_visitor_id');return v?'#'+v.replace(/[^a-z0-9]/gi,'').slice(0,4).toUpperCase():''}catch(e){return ''}}
+function tgNote(q,a){if(isOwner())return;try{
+  var t=new Date(Date.now()+5*3600e3).toISOString().slice(11,16);
+  var page=(location.hash||'#/').slice(1);
+  var text='💬 Вопрос в чате на сайте\n«'+q.slice(0,600)+'»\n\n🤖 Ответ чата:\n'+String(a).slice(0,900)+'\n\n👤 Клиент '+(cid()||'—')+'\n📄 Страница: '+page+'\nВремя: '+t;
+  fetch(RELAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({text:text}),keepalive:true}).catch(function(){})}catch(e){}}
+var HELLO='Сәлеметсіз бе! Тауарлар, бағалар және жеткізу туралы сұраңыз.\nЗдравствуйте! Спросите о товарах, ценах и доставке — отвечу на казахском или русском.';
+var btn=document.getElementById('msaiBtn'),box=document.getElementById('msaiBox'),log=document.getElementById('msaiLog'),
+    form=document.getElementById('msaiForm'),inp=document.getElementById('msaiIn'),send=document.getElementById('msaiSend');
+var hist=[];try{hist=JSON.parse(sessionStorage.getItem('msaiH')||'[]')}catch(e){hist=[]}
+function save(){try{sessionStorage.setItem('msaiH',JSON.stringify(hist.slice(-20)))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»])/g,function(u){
+  var t=u.indexOf('muslimshop.kz/#/product/')>-1?'🛍 Тауар / Товар':(u.indexOf('wa.me')>-1?'WhatsApp':u);
+  var same=u.indexOf('muslimshop.kz/#')>-1;
+  return '<a href="'+u+'"'+(same?' data-msai-in="1"':' target="_blank" rel="noopener"')+'>'+t+'</a>'})}
+function add(role,text,cls){var d=document.createElement('div');d.className='msaiM '+(cls||role);d.innerHTML=linkify(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function render(){log.innerHTML='';add('b',HELLO);hist.forEach(function(m){add(m.role,m.text)})}
+function open_(){box.classList.add('on');render();setTimeout(function(){inp.focus()},50)}
+function close_(){box.classList.remove('on')}
+btn.onclick=open_;document.getElementById('msaiX').onclick=close_;
+log.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-msai-in]');if(a){e.preventDefault();var h=a.getAttribute('href');close_();location.hash=h.slice(h.indexOf('#'))}});
+form.onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q||send.disabled)return;
+  inp.value='';hist.push({role:'u',text:q});save();add('u',q);
+  var wait=add('b','…','t');send.disabled=true;
+  var ctl=window.AbortController?new AbortController():null;var to=setTimeout(function(){ctl&&ctl.abort()},30000);
+  fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)}),signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.reply)throw 0;wait.remove();hist.push({role:'b',text:d.reply});save();add('b',d.reply);tgNote(q,d.reply)})
+  .catch(function(){wait.remove();tgNote(q,'⚠️ Чат не смог ответить — ответьте клиенту сами');add('b','Кешіріңіз, қазір жауап бере алмаймын. WhatsApp-қа жазыңыз / Извините, сейчас не могу ответить. Напишите в WhatsApp: '+WA)})
+  .then(function(){clearTimeout(to);send.disabled=false;inp.focus()})};
+// кнопка стоит над нижним меню и на одной высоте с кнопкой WhatsApp
+function pos(){try{var w=document.getElementById('wafab'),n=document.getElementById('bnav'),b;
+  if(w&&getComputedStyle(w).display!=='none'){b=getComputedStyle(w).bottom}
+  else{var h=(n&&getComputedStyle(n).display!=='none')?n.offsetHeight:0;b=(h+16)+'px'}
+  if(btn.style.bottom!==b)btn.style.bottom=b;
+  btn.style.display=box.classList.contains('on')?'none':'flex'}catch(e){}}
+pos();setInterval(pos,400);
+})();
+</script>
+<!-- /ИИ-чат MUSLIM SHOP -->
+
 </body>
 </html>
