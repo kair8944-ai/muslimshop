@@ -5577,5 +5577,200 @@ html body .contacts a{color:var(--em)!important}
 /* 10. подсказки поиска */
 html body #sgwrap b,html body .sg b{color:var(--em)!important}
 </style>
+<!-- Чат-подборщик MUSLIM SHOP (msai, без ИИ) -->
+<style>
+#msaiBtn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:24;height:50px;padding:0 14px 0 10px;border-radius:26px;border:1.5px solid #D4AF37;background:#0B3D2E;color:#F5F1E6;font:600 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#msaiBtn span.i{font-size:20px}
+#msaiBox{position:fixed;z-index:10050;right:16px;bottom:16px;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 32px);background:#FAF8F4;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a}
+#msaiBox.on{display:flex}
+@media(max-width:639px){#msaiBox{left:0;right:0;top:0;bottom:0;width:auto;max-width:none;height:auto;max-height:none;border-radius:0}}
+#msaiHead{background:#0B3D2E;color:#F5F1E6;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:2px solid #D4AF37}
+#msaiHead b{flex:1;font-size:16px}#msaiHead small{display:block;font-weight:400;color:#bfb08a;font-size:12px}
+#msaiX{background:none;border:0;color:#F5F1E6;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+#msaiLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.msaiM{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.msaiM.u{align-self:flex-end;background:#145A43;color:#fff;border-bottom-right-radius:4px}
+.msaiM.b{align-self:flex-start;background:#fff;border:1px solid #e6dcc3;border-bottom-left-radius:4px}
+.msaiM a{color:#0B3D2E;font-weight:600}.msaiM.u a{color:#F5E3A8}
+.msaiM.t{color:#888;font-style:italic}
+#msaiForm{display:flex;gap:8px;padding:10px;border-top:1px solid #e6dcc3;background:#fff;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#msaiIn{flex:1;border:1px solid #d9cfb6;border-radius:20px;padding:10px 14px;font-size:16px;outline:none;min-width:0}
+#msaiSend{border:0;border-radius:20px;background:#D4AF37;color:#141517;font-weight:700;padding:0 16px;font-size:15px;cursor:pointer}
+#msaiSend:disabled{opacity:.5}
+#msaiNote{font-size:11px;color:#999;text-align:center;padding:0 10px 6px;background:#fff}
+</style>
+<button id="msaiBtn" type="button" aria-label="Чат"><span class="i">💬</span>Сұрақ / Вопрос</button>
+<div id="msaiBox" role="dialog" aria-label="Чат MUSLIM SHOP">
+  <div id="msaiHead"><b>MUSLIM SHOP<small>Онлайн-кеңесші / Онлайн-консультант</small></b><button id="msaiX" type="button" aria-label="Закрыть">×</button></div>
+  <div id="msaiLog"></div>
+  <form id="msaiForm"><input id="msaiIn" autocomplete="off" maxlength="600" placeholder="Сұрақ / Вопрос…"><button id="msaiSend" type="submit">➤</button></form>
+  <div id="msaiNote">Кеңесші / Консультант: WhatsApp +7 778 175 42 41</div>
+</div>
+<script>
+(function(){
+var WA='https://wa.me/77781754241';
+var ALIASES = {
+  'prod-maral-konfety-zhenshen-10': 'морал конфеты, марал конфеты, маралдың кәмпиті'
+};
+
+var norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-яәіңғүұқөһ0-9 ]/gi, ' ');
+var STOP = new Set(('как принимать пить применять применение состав цену подробнее расскажите ещё еще есть болят болит болеют помогает помогите средство средства что нибудь чем от бар ма ме ба бе пе сколько стоит стоят цена цены почем какой какая какие каких есть ли у вас вас нас нужно надо можно хочу дайте покажите подскажите пожалуйста здравствуйте привет салам сәлем '+
+  'бағасы қанша қандай бар ма бар ме керек маған сіздерде сізде қайда алу алуға болады ма рахмет и в на с для по от до что это а или не да нет').split(' '));
+var stem = w => w.length >= 7 ? w.slice(0, w.length - 2) : w.length >= 5 ? w.slice(0, w.length - 1) : w;
+// Темы: как клиенты спрашивают (рус/каз) → слова в названиях/описаниях и категория
+var TOPICS = [
+  [/почк|почек|бүйрек|мочев|цистит/, ['почк', 'почек', 'бүйрек', 'мочев'], ''],
+  [/худ|стройн|арықта|арыктау|салмақ таста|салмак таста|(^| )жир|slim|диет/, ['похуд', 'стройн', 'slim', 'жир', 'арықта'], 'похуд'],
+  [/набор|набра|семіз|семиз|салмақ қос|салмак кос|аппетит/, ['набор', 'масс', 'аппетит', 'семіз'], 'набора веса'],
+  [/печен|бауыр/, ['печен', 'бауыр', 'расторопш', 'milk thistle'], ''],
+  [/сустав|буын|колен|спин|позвоноч|остеохондр|мышц/, ['сустав', 'буын', 'мышц', 'позвоноч', 'остеохондр', 'хондроит', 'глюкозамин'], ''],
+  [/давлен|қысым|кысым|гипертон|сосуд/, ['давлен', 'қысым', 'сосуд'], ''],
+  [/сахар|диабет|қант|кант/, ['диабет', 'сахар', 'қант'], ''],
+  [/волос|шаш|облыс|выпаден/, ['волос', 'шаш', 'hair', 'биотин'], ''],
+  [/кож|тері|прыщ|акне|морщин/, ['кож', 'тері', 'skin', 'коллаген', 'крем'], 'красота'],
+  [/иммун/, ['иммун', 'immune', 'цинк', 'витамин c'], ''],
+  [/(^| )(сон|сна|бессон|ұйқы|уйкы|стресс|нерв|успок)/, ['сна', 'сон', 'ұйқы', 'мелатонин', 'sleep', 'стресс', 'calm', 'магни'], ''],
+  [/желуд|асқазан|асказан|пищевар|кишечн|гастрит|запор/, ['желуд', 'асқазан', 'пищевар', 'кишечн'], ''],
+  [/(^| )(глаз|зрен|көз|коз)/, ['зрен', 'глаз', 'көз', 'черник', 'лютеин'], ''],
+  [/кашл|жөтел|жотел|простуд|горл|бронх|насморк/, ['кашл', 'жөтел', 'простуд', 'бронх', 'горл'], ''],
+  [/памят|внимани|мозг|ес сақта/, ['памят', 'гинкго', 'мозг', 'внимани'], ''],
+  [/(^| )(дет|ребен|ребён|бала|малыш)/, ['детск', 'дети', 'бала', 'kids'], 'детск'],
+  [/женщ|женск|әйел|айел|қыз|девушк|беремен/, ['женск', 'женщ', 'әйел'], 'женск'],
+  [/мужч|мужск|потенц|(^| )ерлер|еркек|простат/, ['мужск', 'мужчин', 'ерлер', 'простат'], 'мужск'],
+  [/исламск|мусульманск|для намаза|жайнамаз|намазлық|молитвен/, ['намаз', 'молитв', 'жайнамаз'], 'ислам'],
+  [/(^| )дух|парфюм|аромат|бахур|мускус|туалетн/, ['аромат', 'дух', 'парфюм', 'мускус', 'туалетн'], ''],
+  [/тмин|зире|қара дән|кара дан|black seed/, ['тмин', 'зире', 'black seed'], 'тмин'],
+  [/(^| )(мед|мёд|бал|медок)( |$)|медов|honey/, ['мёд', 'мед', 'медов', 'бал', 'honey'], 'мёд'],
+  [/(^| )(зуб|тіс|тис|рот|ауыз)/, ['зуб', 'тіс', 'паст'], 'зуб'],
+  [/(^| )(вес|салмақ|салмак)/, ['похуд', 'набор', 'масс'], '']
+];
+// есть ли в вопросе свой предмет (тема или слово из названия товара)
+function hasSubject(prods, text) {
+  var q = norm(text);
+  if (TOPICS.some(([re]) => re.test(q))) return true;
+  var words = q.split(/\s+/).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
+  return words.some(w => prods.some(p => (' ' + norm(p.ru + ' ' + p.kz + ' ' + (p.alias || ''))).includes(' ' + w)));
+}
+var INTIM = /либид|лубрикант|возбужд|виагр|интим|феромон|сужени|эрекц|секс|влагалищ|подтяжк/;
+function pick(prods, text) {
+  var q = norm(text);
+  var words = [...new Set(q.split(/\s+/).filter(w => w.length > 2 && !STOP.has(w)).map(stem))];
+  var extra = [], cats = [];
+  TOPICS.forEach(([re, terms, cat]) => { if (re.test(q)) { extra.push(...terms); if (cat) cats.push(cat); } });
+  if (!words.length && !extra.length) return [];
+  return prods.map(p => {
+    var title = norm(p.ru + ' ' + p.kz + ' ' + (p.alias || ''));
+    var rest = norm(p.cat + ' ' + p.specs + ' ' + p.desc.slice(0, 500));
+    var tw = ' ' + title, rw = ' ' + rest, catn = norm(p.cat);
+    let s = 0;
+    words.forEach(w => {
+      if (tw.includes(' ' + w)) s += 3 * w.length;          // слово названия начинается так
+      else if (rw.includes(' ' + w)) s += w.length;         // категория / характеристики / описание
+      else if (title.includes(w)) s += w.length;            // внутри слова
+    });
+    extra.forEach(w => { if (tw.includes(' ' + w)) s += 25; else if (rw.includes(' ' + w)) s += 8; });
+    cats.forEach(c => { if (catn.includes(norm(c))) s += 40; });
+    if (words.length > 1 && words.every(w => title.includes(w))) s += 50;
+    if (!INTIM.test(q) && INTIM.test(title)) s *= 0.3;
+    return [s, p];
+  }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).filter((x, i, a) => x[0] >= a[0][0] * 0.45).slice(0, 10).map(x => x[1]);
+}
+
+// ---- ответы без ИИ ----
+var SITE_='https://muslimshop.kz', WA_='https://wa.me/77781754241';
+function isKz(t){return /[әіңғүұқөһ]/i.test(t)||/(^| )(бар ма|бар ме|қанша|қайда|сәлем|салем|рахмет|керек|бағасы|жеткізу)( |$)/i.test(t)}
+function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
+function line(p,kz){var name=(kz&&p.kz)?p.kz:p.ru;
+  return '• '+name+' — '+(p.price?money(p.price):(kz?'бағасын нақтылаңыз':'цену уточните'))+(p.stock?'':(kz?' (қазір жоқ)':' (нет в наличии)'))+'\n'+SITE_+'/#/product/'+p.id}
+var FAQ=[
+ [/доставк|жеткіз|жеткиз|казпочт|қазпошт|курьер|отправ|жібер|пошт/i,
+  'Доставка: по Атырау курьером, бесплатно от 15 000 ₸ (меньшие заказы — стоимость уточните в WhatsApp). По Казахстану — Казпочтой.',
+  'Жеткізу: Атырау бойынша курьермен, 15 000 ₸-ден бастап тегін (аз тапсырыстың құнын WhatsApp-та нақтылаңыз). Қазақстан бойынша — Қазпошта арқылы.'],
+ [/адрес|где вы|где наход|где магазин|мекенжай|қайда орналас|бутик|магазин где/i,
+  'Наш бутик: Атырау, просп. Султана Бейбарыса, 45а/5, ТД «Дина Байзар», бутик 24.',
+  'Біздің бутик: Атырау, Сұлтан Бейбарыс даңғылы, 45а/5, «Дина Байзар» СО, 24-бутик.'],
+ [/kaspi red|каспи ред|рассроч|кредит|бөліп төле/i,
+  'Оплата через Kaspi есть. Про Kaspi Red и рассрочку уточните, пожалуйста, в WhatsApp.',
+  'Kaspi арқылы төлеуге болады. Kaspi Red және бөліп төлеу туралы WhatsApp-та нақтылаңыз.'],
+ [/оплат|оплачив|каспи|kaspi|halyk|халык|төле|qr/i,
+  'Оплата: Kaspi, Halyk или QR в бутике.',
+  'Төлем: Kaspi, Halyk немесе бутиктегі QR.'],
+ [/телефон|номер|ватсап|whatsapp|связ|позвон|хабарлас|звон/i,
+  'Телефон и WhatsApp: +7 778 175 42 41.',
+  'Телефон және WhatsApp: +7 778 175 42 41.'],
+ [/заказ|оформ|купить|тапсырыс|сатып ал/i,
+  'Заказать можно на сайте через корзину или написать в WhatsApp.',
+  'Тапсырысты сайттағы себет арқылы немесе WhatsApp-қа жазып беруге болады.']
+];
+var HOWRE=/как (принимать|пить|применять|использовать)|способ примен|дозиров|состав|сколько раз|қалай (ішу|қабылда|қолдан)|қолдану|құрам/i;
+function usage(p){var t=String(p.specs+'\n'+p.desc);var m=t.match(/(способ применения|применение|рекомендации по применению|как принимать|қолдану[^:\n]*)[:\s][^\n]{5,260}/i);
+  if(!m){var i=t.search(/принима|по \d+ капс|по \d+ табл|в день/i);if(i>-1)m=[t.slice(Math.max(0,i-40),i+220)]}
+  return m?m[0].trim():''}
+var GREET=/^(здравствуйте|привет|салам|ассаламу|сәлем|салем|сәлеметсіз|добрый)/i, THANKS=/^(спасибо|рахмет|благодар)/i;
+function answer(prods,hist,q){
+  var kz=isKz(q), nq=norm(q), out=[];
+  if(THANKS.test(nq.trim()))return kz?'Рахмет! Тағы сұрақ болса, жазыңыз.':'Пожалуйста! Если будут вопросы — пишите.';
+  var red=false;FAQ.forEach(function(f,i){if(i===3&&red)return;if(f[0].test(q)){out.push(kz?f[2]:f[1]);if(i===2)red=true}});
+  var users=hist.filter(function(m){return m.role==='u'}).map(function(m){return m.text});
+  var subj=hasSubject(prods,q), qq=q;
+  if(!subj&&users.length>1&&(HOWRE.test(q)||/цен|стоит|сколько|бағас|қанша|налич|бар ма/i.test(q)))qq=users[users.length-2]+' '+q;
+  var found=(subj||qq!==q)?pick(prods,qq):[];
+  if(found.length&&HOWRE.test(q)){var p=found[0],u=usage(p);
+    out.push((kz?'«':'«')+((kz&&p.kz)?p.kz:p.ru)+'»\n'+(u||(kz?'Қолдану тәсілі тауар бетінде жазылған.':'Способ применения указан на странице товара.'))+'\n'+SITE_+'/#/product/'+p.id+'\n'+(kz?'Қолданар алдында маманмен кеңесіңіз.':'Перед применением проконсультируйтесь со специалистом.'));}
+  else if(found.length){var n=Math.min(found.length,5);
+    out.push((kz?'Мынаны ұсынамын:':'Вот что есть:')+'\n'+found.slice(0,n).map(function(p){return line(p,kz)}).join('\n')+
+      (found.length>n?'\n'+(kz?'Тағы бар — сайттағы іздеуді қараңыз.':'Есть ещё — посмотрите поиск на сайте.'):''));}
+  if(!out.length){
+    if(GREET.test(nq.trim()))return kz?'Сәлеметсіз бе! Қандай тауар керек? Мысалы: «бүйрекке», «арықтау», «марал кәмпиті».':'Здравствуйте! Что ищете? Например: «для почек», «для похудения», «марал конфеты».';
+    return (kz?'Кешіріңіз, бұл сұраққа жауап таппадым. кеңесшіге жазыңыз: ':'Извините, не нашёл ответа. Напишите консультанту: ')+WA_;}
+  return out.join('\n\n')+'\n\n'+(kz?'Тапсырыс: сайттағы себет немесе ':'Заказ: корзина на сайте или ')+WA_;
+}
+function mapCatalog(d){var cats={};(d.categories||[]).forEach(function(c){cats[c.id]=c.titleRu});
+  return (d.products||[]).filter(function(p){return !p.hidden}).map(function(p){return {id:p.slug||p.id,ru:p.titleRu||'',kz:p.titleKz||'',price:Number(p.price)||0,stock:p.inStock!==false,cat:cats[p.categoryId]||'',desc:String(p.description||'').slice(0,1500),specs:String(p.specs||'').slice(0,600),alias:ALIASES[p.slug||p.id]||''}})}
+
+
+var RELAY='https://muslimshop.kair7877.workers.dev';/* тот же бот, что присылает уведомления о посетителях */
+function isOwner(){try{return localStorage.getItem('ignore_admin_analytics')==='true'}catch(e){return false}}
+function cid(){try{var v=localStorage.getItem('app_visitor_id');return v?'#'+v.replace(/[^a-z0-9]/gi,'').slice(0,4).toUpperCase():''}catch(e){return ''}}
+function tgNote(q,a){if(isOwner())return;try{
+  var t=new Date(Date.now()+5*3600e3).toISOString().slice(11,16);
+  var page=(location.hash||'#/').slice(1);
+  var text='💬 Вопрос в чате на сайте\n«'+q.slice(0,600)+'»\n\n🤖 Ответ чата:\n'+String(a).slice(0,900)+'\n\n👤 Клиент '+(cid()||'—')+'\n📄 Страница: '+page+'\nВремя: '+t;
+  fetch(RELAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({text:text}),keepalive:true}).catch(function(){})}catch(e){}}
+var HELLO='Сәлеметсіз бе! Не іздейсіз? Мысалы: «бүйрекке», «арықтау», «жеткізу».\nЗдравствуйте! Напишите, что ищете: «для почек», «для похудения», «доставка» — покажу товары и цены.';
+var btn=document.getElementById('msaiBtn'),box=document.getElementById('msaiBox'),log=document.getElementById('msaiLog'),
+    form=document.getElementById('msaiForm'),inp=document.getElementById('msaiIn'),send=document.getElementById('msaiSend');
+var hist=[];try{hist=JSON.parse(sessionStorage.getItem('msaiH')||'[]')}catch(e){hist=[]}
+function save(){try{sessionStorage.setItem('msaiH',JSON.stringify(hist.slice(-20)))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»])/g,function(u){
+  var t=u.indexOf('muslimshop.kz/#/product/')>-1?'🛍 Тауар / Товар':(u.indexOf('wa.me')>-1?'WhatsApp':u);
+  var same=u.indexOf('muslimshop.kz/#')>-1;
+  return '<a href="'+u+'"'+(same?' data-msai-in="1"':' target="_blank" rel="noopener"')+'>'+t+'</a>'})}
+function add(role,text,cls){var d=document.createElement('div');d.className='msaiM '+(cls||role);d.innerHTML=linkify(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function render(){log.innerHTML='';add('b',HELLO);hist.forEach(function(m){add(m.role,m.text)})}
+function open_(){getCat();box.classList.add('on');render();setTimeout(function(){inp.focus()},50)}
+function close_(){box.classList.remove('on')}
+btn.onclick=open_;document.getElementById('msaiX').onclick=close_;
+log.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-msai-in]');if(a){e.preventDefault();var h=a.getAttribute('href');close_();location.hash=h.slice(h.indexOf('#'))}});
+form.onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q||send.disabled)return;
+  inp.value='';hist.push({role:'u',text:q});save();add('u',q);
+  var wait=add('b','…','t');send.disabled=true;
+  getCat().then(function(P){var a=answer(P,hist,q);wait.remove();hist.push({role:'b',text:a});save();add('b',a);tgNote(q,a)})
+  .catch(function(){wait.remove();var a='Кешіріңіз, қазір жауап бере алмаймын. WhatsApp-қа жазыңыз / Извините, сейчас не могу ответить. Напишите в WhatsApp: '+WA;add('b',a);tgNote(q,'⚠️ Каталог не загрузился — ответьте клиенту сами')})
+  .then(function(){send.disabled=false;inp.focus()})};
+var CATP=null;
+function getCat(){if(CATP)return CATP;CATP=fetch('/catalog.json?t='+Math.floor(Date.now()/600000)).then(function(r){return r.json()}).then(mapCatalog);CATP.catch(function(){CATP=null});return CATP}
+// кнопка стоит над нижним меню и на одной высоте с кнопкой WhatsApp
+function pos(){try{var w=document.getElementById('wafab'),n=document.getElementById('bnav'),b;
+  if(w&&getComputedStyle(w).display!=='none'){b=getComputedStyle(w).bottom}
+  else{var h=(n&&getComputedStyle(n).display!=='none')?n.offsetHeight:0;b=(h+16)+'px'}
+  if(btn.style.bottom!==b)btn.style.bottom=b;
+  btn.style.display=box.classList.contains('on')?'none':'flex'}catch(e){}}
+pos();setInterval(pos,400);
+})();
+</script>
+<!-- /Чат-подборщик MUSLIM SHOP -->
+
 </body>
 </html>
