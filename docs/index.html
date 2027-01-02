@@ -5577,38 +5577,56 @@ html body .contacts a{color:var(--em)!important}
 /* 10. подсказки поиска */
 html body #sgwrap b,html body .sg b{color:var(--em)!important}
 </style>
-<!-- Чат-подборщик MUSLIM SHOP (msai, без ИИ) -->
+<!-- ИИ-консультант MUSLIM SHOP (msai v3, 2027-01-02) -->
 <style>
-#msaiBtn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:24;height:50px;padding:0 14px 0 10px;border-radius:26px;border:1.5px solid #D4AF37;background:#0B3D2E;color:#F5F1E6;font:600 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#msaiBtn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:24;height:50px;padding:0 15px 0 11px;border-radius:26px;border:1.5px solid #D4AF37;background:#0B3D2E;color:#F5F1E6;font:600 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #msaiBtn span.i{font-size:20px}
-#msaiBox{position:fixed;z-index:10050;right:16px;bottom:16px;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 32px);background:#FAF8F4;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a}
+#msaiBox{position:fixed;z-index:10050;right:16px;bottom:16px;width:400px;max-width:calc(100vw - 32px);height:620px;max-height:calc(100vh - 32px);background:#FAF6EC;border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.38);display:none;flex-direction:column;overflow:hidden;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b}
 #msaiBox.on{display:flex}
-@media(max-width:639px){#msaiBox{left:0;right:0;top:0;bottom:0;width:auto;max-width:none;height:auto;max-height:none;border-radius:0}}
-#msaiHead{background:#0B3D2E;color:#F5F1E6;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:2px solid #D4AF37}
-#msaiHead b{flex:1;font-size:16px}#msaiHead small{display:block;font-weight:400;color:#bfb08a;font-size:12px}
-#msaiX{background:none;border:0;color:#F5F1E6;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
-#msaiLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
-.msaiM{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
-.msaiM.u{align-self:flex-end;background:#145A43;color:#fff;border-bottom-right-radius:4px}
-.msaiM.b{align-self:flex-start;background:#fff;border:1px solid #e6dcc3;border-bottom-left-radius:4px}
-.msaiM a{color:#0B3D2E;font-weight:600}.msaiM.u a{color:#F5E3A8}
-.msaiM.t{color:#888;font-style:italic}
-#msaiForm{display:flex;gap:8px;padding:10px;border-top:1px solid #e6dcc3;background:#fff;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-#msaiIn{flex:1;border:1px solid #d9cfb6;border-radius:20px;padding:10px 14px;font-size:16px;outline:none;min-width:0}
-#msaiSend{border:0;border-radius:20px;background:#D4AF37;color:#141517;font-weight:700;padding:0 16px;font-size:15px;cursor:pointer}
+@media(max-width:639px){#msaiBox{left:0;right:0;top:0;bottom:0;width:auto;max-width:none;height:100%;max-height:none;border-radius:0}}
+#msaiHead{background:linear-gradient(135deg,#0B3D2E,#0f4d3a);color:#F5F1E6;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:10px;border-bottom:2px solid #D4AF37;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+#msaiAva{width:38px;height:38px;border-radius:50%;background:#D4AF37;color:#0B3D2E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+#msaiHead b{flex:1;font-size:16px;min-width:0}#msaiHead small{display:block;font-weight:400;color:#d9c98f;font-size:12px}
+#msaiWa{color:#0B3D2E;background:#F5E3A8;border-radius:16px;padding:6px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+#msaiX{background:none;border:0;color:#F5F1E6;font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
+#msaiLog{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.msaiM{max-width:86%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.msaiM.u{align-self:flex-end;background:#0B3D2E;color:#F5F1E6;border-bottom-right-radius:4px}
+.msaiM.b{align-self:flex-start;background:#fff;border:1px solid #eadfc2;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.msaiM a{color:#0B3D2E;font-weight:700}.msaiM.u a{color:#F5E3A8}
+.msaiDots{align-self:flex-start;background:#fff;border:1px solid #eadfc2;border-radius:16px;padding:12px 14px;display:flex;gap:4px}
+.msaiDots i{width:7px;height:7px;border-radius:50%;background:#D4AF37;animation:msaiB 1s infinite}
+.msaiDots i:nth-child(2){animation-delay:.15s}.msaiDots i:nth-child(3){animation-delay:.3s}
+@keyframes msaiB{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.msaiCards{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;align-self:stretch;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.msaiC{flex:0 0 150px;scroll-snap-align:start;background:#fff;border:1px solid #e6d7ae;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.msaiC img{width:150px;height:150px;object-fit:cover;background:#f1ead8;display:block}
+.msaiC .t{font-size:12.5px;line-height:1.3;padding:7px 8px 2px;height:50px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.msaiC .p{padding:2px 8px;font-weight:800;color:#0B3D2E;font-size:14px}.msaiC .p s{color:#999;font-weight:400;font-size:12px;margin-left:4px}
+.msaiC .s{padding:0 8px;font-size:11px;color:#2e7d32}.msaiC .s.no{color:#b3261e}
+.msaiC .go{margin:6px 8px 8px;text-align:center;background:#D4AF37;color:#0B3D2E;border-radius:10px;padding:6px 0;font-weight:700;font-size:12.5px}
+#msaiChips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;-webkit-overflow-scrolling:touch}
+#msaiChips button{flex:none;border:1px solid #D4AF37;background:#fff;color:#0B3D2E;border-radius:16px;padding:6px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+#msaiForm{display:flex;gap:8px;padding:10px;border-top:1px solid #eadfc2;background:#fff;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#msaiIn{flex:1;border:1px solid #d9cba3;border-radius:22px;padding:11px 15px;font-size:16px;outline:none;min-width:0;background:#FFFDF7}
+#msaiIn:focus{border-color:#D4AF37}
+#msaiSend{border:0;border-radius:50%;width:46px;height:46px;background:#D4AF37;color:#0B3D2E;font-weight:800;font-size:18px;cursor:pointer;flex:none}
 #msaiSend:disabled{opacity:.5}
-#msaiNote{font-size:11px;color:#999;text-align:center;padding:0 10px 6px;background:#fff}
+#msaiNote{font-size:11px;color:#8a8170;text-align:center;padding:0 10px 6px;background:#fff}
 </style>
 <button id="msaiBtn" type="button" aria-label="Чат"><span class="i">💬</span>Сұрақ / Вопрос</button>
 <div id="msaiBox" role="dialog" aria-label="Чат MUSLIM SHOP">
-  <div id="msaiHead"><b>MUSLIM SHOP<small>Онлайн-кеңесші / Онлайн-консультант</small></b><button id="msaiX" type="button" aria-label="Закрыть">×</button></div>
+  <div id="msaiHead"><div id="msaiAva">MS</div><b>MUSLIM SHOP<small>Кеңесші / Консультант · онлайн</small></b><a id="msaiWa" href="https://wa.me/77781754241" target="_blank" rel="noopener">WhatsApp</a><button id="msaiX" type="button" aria-label="Закрыть">×</button></div>
   <div id="msaiLog"></div>
-  <form id="msaiForm"><input id="msaiIn" autocomplete="off" maxlength="600" placeholder="Сұрақ / Вопрос…"><button id="msaiSend" type="submit">➤</button></form>
-  <div id="msaiNote">Кеңесші / Консультант: WhatsApp +7 778 175 42 41</div>
+  <div id="msaiChips"></div>
+  <form id="msaiForm"><input id="msaiIn" autocomplete="off" maxlength="600" enterkeyhint="send" placeholder="Сұрағыңызды жазыңыз / Напишите вопрос…"><button id="msaiSend" type="submit" aria-label="Отправить">➤</button></form>
+  <div id="msaiNote">Кеңес анықтамалық сипатта · Советы справочные, не заменяют врача</div>
 </div>
 <script>
 (function(){
+var CHAT_URL='https://muslimshop-chat.kair8944.workers.dev', CAT_URL='/catalog.json', DEMO=false; window.msaiForceFallback=false;
 var WA='https://wa.me/77781754241';
+/* ---- резервный бот без ИИ (работает, если бесплатные лимиты ИИ закончились) ---- */
 var ALIASES = {
   'prod-maral-konfety-zhenshen-10': 'морал конфеты, марал конфеты, маралдың кәмпиті'
 };
@@ -5808,38 +5826,63 @@ function answer(prods,hist,q){
 function mapCatalog(d){var cats={};(d.categories||[]).forEach(function(c){cats[c.id]=c.titleRu});
   return (d.products||[]).filter(function(p){return !p.hidden}).map(function(p){return {id:p.slug||p.id,ru:p.titleRu||'',kz:p.titleKz||'',price:Number(p.price)||0,stock:p.inStock!==false,cat:cats[p.categoryId]||'',desc:String(p.description||'').slice(0,1500),specs:String(p.specs||'').slice(0,600),alias:ALIASES[p.slug||p.id]||''}})}
 
-var RELAY='https://muslimshop.kair7877.workers.dev';/* тот же бот, что присылает уведомления о посетителях */
+/* ---- Telegram: копия вопросов владельцу ---- */
+var RELAY='https://muslimshop.kair7877.workers.dev';
 function isOwner(){try{return localStorage.getItem('ignore_admin_analytics')==='true'}catch(e){return false}}
 function cid(){try{var v=localStorage.getItem('app_visitor_id');return v?'#'+v.replace(/[^a-z0-9]/gi,'').slice(0,4).toUpperCase():''}catch(e){return ''}}
-function tgNote(q,a){if(isOwner())return;try{
+function tgNote(q,a,who){if(isOwner()||DEMO)return;try{
   var t=new Date(Date.now()+5*3600e3).toISOString().slice(11,16);
   var page=(location.hash||'#/').slice(1);
-  var text='💬 Вопрос в чате на сайте\n«'+q.slice(0,600)+'»\n\n🤖 Ответ чата:\n'+String(a).slice(0,900)+'\n\n👤 Клиент '+(cid()||'—')+'\n📄 Страница: '+page+'\nВремя: '+t;
+  var text='💬 Вопрос в чате на сайте\n«'+q.slice(0,600)+'»\n\n🤖 Ответ ('+(who||'чат')+'):\n'+String(a).slice(0,900)+'\n\n👤 Клиент '+(cid()||'—')+'\n📄 Страница: '+page+'\nВремя: '+t;
   fetch(RELAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({text:text}),keepalive:true}).catch(function(){})}catch(e){}}
-var HELLO='Сәлеметсіз бе! Не іздейсіз? Мысалы: «бүйрекке», «арықтау», «жеткізу».\nЗдравствуйте! Напишите, что ищете: «для почек», «для похудения», «доставка» — покажу товары и цены.';
-var btn=document.getElementById('msaiBtn'),box=document.getElementById('msaiBox'),log=document.getElementById('msaiLog'),
+/* ---- интерфейс ---- */
+var HELLO='Ассаламу алейкум! Мен MUSLIM SHOP кеңесшісімін — тауар таңдауға көмектесемін.\nЗдравствуйте! Я консультант MUSLIM SHOP: подберу товары из нашего каталога, сравню и отвечу про доставку и оплату. Спрашивайте своими словами.';
+var CHIPS=['Для почек','Для похудения','Витамины детям','Марал конфеты','Доставка и оплата','Бүйрекке не бар?'];
+var btn=document.getElementById('msaiBtn'),box=document.getElementById('msaiBox'),log=document.getElementById('msaiLog'),chips=document.getElementById('msaiChips'),
     form=document.getElementById('msaiForm'),inp=document.getElementById('msaiIn'),send=document.getElementById('msaiSend');
-var hist=[];try{hist=JSON.parse(sessionStorage.getItem('msaiH')||'[]')}catch(e){hist=[]}
-function save(){try{sessionStorage.setItem('msaiH',JSON.stringify(hist.slice(-20)))}catch(e){}}
+var hist=[];try{hist=JSON.parse(sessionStorage.getItem('msaiH3')||'[]')}catch(e){hist=[]}
+function save(){try{sessionStorage.setItem('msaiH3',JSON.stringify(hist.slice(-24)))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»])/g,function(u){
   var t=u.indexOf('muslimshop.kz/#/product/')>-1?'🛍 Тауар / Товар':(u.indexOf('wa.me')>-1?'WhatsApp':u);
   var same=u.indexOf('muslimshop.kz/#')>-1;
   return '<a href="'+u+'"'+(same?' data-msai-in="1"':' target="_blank" rel="noopener"')+'>'+t+'</a>'})}
-function add(role,text,cls){var d=document.createElement('div');d.className='msaiM '+(cls||role);d.innerHTML=linkify(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-function render(){log.innerHTML='';add('b',HELLO);hist.forEach(function(m){add(m.role,m.text)})}
-function open_(){getCat();box.classList.add('on');render();setTimeout(function(){inp.focus()},50)}
+function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
+function addMsg(role,text){var d=document.createElement('div');d.className='msaiM '+role;d.innerHTML=linkify(text);log.appendChild(d);return d}
+function addCards(list,kz){if(!list||!list.length)return;var w=document.createElement('div');w.className='msaiCards';
+  list.forEach(function(p){var a=document.createElement('a');a.className='msaiC';a.href=p.url;a.setAttribute('data-msai-in','1');
+    a.innerHTML=(p.img?'<img loading="lazy" alt="" src="'+esc(p.img)+'">':'<img alt="">')+'<div class="t">'+esc(p.title)+'</div><div class="p">'+(p.price?money(p.price):'—')+(p.old?'<s>'+money(p.old)+'</s>':'')+'</div><div class="s'+(p.stock?'':' no')+'">'+(p.stock?(kz?'● Бар':'● В наличии'):(kz?'● Қазір жоқ':'● Нет в наличии'))+'</div><div class="go">'+(kz?'Ашу':'Открыть')+'</div>';
+    w.appendChild(a)});log.appendChild(w)}
+function scroll(){log.scrollTop=log.scrollHeight}
+function render(){log.innerHTML='';addMsg('b',HELLO);hist.forEach(function(m){addMsg(m.role,m.text);if(m.cards)addCards(m.cards,m.kz)});
+  chips.style.display=hist.length?'none':'flex';scroll()}
+chips.innerHTML=CHIPS.map(function(c){return '<button type="button">'+esc(c)+'</button>'}).join('');
+chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b){inp.value=b.textContent;form.onsubmit(new Event('submit'))}});
+function open_(){getCat();box.classList.add('on');render();if(window.innerWidth>639)setTimeout(function(){inp.focus()},50)}
 function close_(){box.classList.remove('on')}
 btn.onclick=open_;document.getElementById('msaiX').onclick=close_;
-log.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-msai-in]');if(a){e.preventDefault();var h=a.getAttribute('href');close_();location.hash=h.slice(h.indexOf('#'))}});
-form.onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q||send.disabled)return;
-  inp.value='';hist.push({role:'u',text:q});save();add('u',q);
-  var wait=add('b','…','t');send.disabled=true;
-  getCat().then(function(P){var a=answer(P,hist,q);wait.remove();hist.push({role:'b',text:a});save();add('b',a);tgNote(q,a)})
-  .catch(function(){wait.remove();var a='Кешіріңіз, қазір жауап бере алмаймын. WhatsApp-қа жазыңыз / Извините, сейчас не могу ответить. Напишите в WhatsApp: '+WA;add('b',a);tgNote(q,'⚠️ Каталог не загрузился — ответьте клиенту сами')})
-  .then(function(){send.disabled=false;inp.focus()})};
+log.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-msai-in]');if(a){e.preventDefault();var h=a.getAttribute('href');if(DEMO){window.open(h,'_blank');return}close_();location.hash=h.slice(h.indexOf('#'))}});
 var CATP=null;
-function getCat(){if(CATP)return CATP;CATP=fetch('/catalog.json?t='+Math.floor(Date.now()/600000)).then(function(r){return r.json()}).then(mapCatalog);CATP.catch(function(){CATP=null});return CATP}
+function getCat(){if(CATP)return CATP;CATP=fetch(CAT_URL+'?t='+Math.floor(Date.now()/600000)).then(function(r){return r.json()}).then(mapCatalog);CATP.catch(function(){CATP=null});return CATP}
+function shownIds(){var ids=[];hist.forEach(function(m){(m.cards||[]).forEach(function(c){var i=ids.indexOf(c.id);if(i>-1)ids.splice(i,1);ids.push(c.id)})});return ids.slice(-6)}
+function askAI(){
+  var msgs=hist.slice(-10).map(function(m){return {role:m.role==='u'?'user':'assistant',content:m.text}});
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},25000);
+  return fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,shown:shownIds(),forceFallback:window.msaiForceFallback}),signal:ctl?ctl.signal:undefined})
+    .then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||d.fallback||!d.reply)throw 0;return d});
+}
+function localAnswer(q){return getCat().then(function(P){
+  var h=hist.map(function(m){return {role:m.role,text:m.text}});
+  return {reply:answer(P,h,q),products:[],local:true}})}
+form.onsubmit=function(e){if(e&&e.preventDefault)e.preventDefault();var q=inp.value.trim();if(!q||send.disabled)return;
+  inp.value='';chips.style.display='none';hist.push({role:'u',text:q});save();addMsg('u',q);
+  var dots=document.createElement('div');dots.className='msaiDots';dots.innerHTML='<i></i><i></i><i></i>';log.appendChild(dots);scroll();send.disabled=true;
+  askAI().catch(function(){return localAnswer(q)}).then(function(d){
+    dots.remove();var kz=d.lang==='kk'||(typeof isKz==='function'&&isKz(q));
+    var m={role:'b',text:d.reply,cards:d.products||[],kz:kz};hist.push(m);save();addMsg('b',m.text);addCards(m.cards,kz);scroll();
+    tgNote(q,d.reply+(m.cards.length?'\n\nПоказаны: '+m.cards.map(function(c){return c.title+' — '+money(c.price)}).join('; '):''),d.local?'старый бот':'ИИ')})
+  .catch(function(){dots.remove();var a='Кешіріңіз, қазір жауап бере алмаймын. WhatsApp-қа жазыңыз / Извините, сейчас не могу ответить. Напишите в WhatsApp: '+WA;addMsg('b',a);scroll();tgNote(q,'⚠️ Чат не ответил — ответьте клиенту сами')})
+  .then(function(){send.disabled=false;if(window.innerWidth>639)inp.focus()})};
 // кнопка стоит над нижним меню и на одной высоте с кнопкой WhatsApp
 function pos(){try{var w=document.getElementById('wafab'),n=document.getElementById('bnav'),b;
   if(w&&getComputedStyle(w).display!=='none'){b=getComputedStyle(w).bottom}
@@ -5849,7 +5892,7 @@ function pos(){try{var w=document.getElementById('wafab'),n=document.getElementB
 pos();setInterval(pos,400);
 })();
 </script>
-<!-- /Чат-подборщик MUSLIM SHOP -->
+<!-- /ИИ-консультант MUSLIM SHOP -->
 
 </body>
 </html>
